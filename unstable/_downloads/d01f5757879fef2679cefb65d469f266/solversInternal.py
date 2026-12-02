@@ -57,7 +57,8 @@ bg = dot(grad(exact),n)*v*ds
 def printResult(method,error,info):
     print(method,"L^2, H^1 error:",'{:0.5e}, {:0.5e}'.format(
                  *[ numpy.sqrt(e) for e in integrate([error**2,inner(grad(error),grad(error))]) ]),
-          "\n\t","solver info=",info,flush=True)
+          f"\n\t solver info: linear/nonlinear iterations: {info['linear_iterations']}/{info['iterations']}",
+          flush=True)
 
 # %% [markdown]
 # When creating a scheme, it is possible to set the linear solver as well as
@@ -218,7 +219,7 @@ sc  = galerkin(model==0, solver="cg",
 sol = space.interpolate(0, name="u_h")
 jac = linearized(sc, parameters={ "method":"gmres", "gmres.restart":100, })
 info = jac.solve(target=sol)
-print(info,flush=True)
+print(f"linear/nonlinear iterations: {info['linear_iterations']}/{info['iterations']}",flush=True)
 
 # %% [markdown]
 # Since we setup the `scheme` using `solver="cg"` calling the `solve`
@@ -229,7 +230,7 @@ print(info,flush=True)
 # %%
 sol.clear()
 info = sc.solve(target=sol)
-print(info,flush=True)
+print(f"linear/nonlinear iterations: {info['linear_iterations']}/{info['iterations']}",flush=True)
 
 # %% [markdown]
 # .. tip:: since the problem is linear the Newton method produces no real overhead.
@@ -346,7 +347,7 @@ if petsc:
     # We use an sor preconditioner:
     schemePetsc = galerkin([a == bf+bg, DirichletBC(space,exact,2)],
                            space=spacePetsc, solver="cg",
-                           parameters={"linear.preconditioning.method":"hypre"})
+                           parameters={"linear.preconditioning.method":"ilu"})
     uPetsc_h = spacePetsc.interpolate(2, name='u_h')
     info = schemePetsc.solve(target=uPetsc_h)
     printResult("PETSc",uPetsc_h-exact,info)
@@ -421,7 +422,7 @@ info = scheme.solve(target=u_h)
 # %%
 try:
     from pprint import pprint as _pprint
-    pprint = lambda *args,**kwargs: _pprint(*args,**kwargs,width=200,compact=False)
+    pprint = lambda *args,**kwargs: _pprint(*args,**kwargs,width=200,compact=False, sort_dicts=True)
 except ImportError:
     pprint = print
 

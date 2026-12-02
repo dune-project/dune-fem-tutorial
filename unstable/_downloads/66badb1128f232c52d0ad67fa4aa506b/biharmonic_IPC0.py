@@ -23,7 +23,7 @@
 # This of course uses $H^2_0(\Omega)$ for which we require more regularity than is admissible by standard Lagrange finite elements.
 # One approach to tackle this is to use $C^1$ conforming finite elements, however they are usually rather complicated.
 # An alternate approach is to use a mixed formulation, i.e., condsider an auxiliary variable $w$ such that $w = -\Delta u$, this also has its own drawbacks.
-# The appraoch we consider here is to use a non-conforming method, a $C^0$ conforming method nevertheless.
+# The approach we consider here is to use a non-conforming method, a $C^0$ conforming method nevertheless.
 # Since it is a non-conforming method, it has many similarities to a standard discontinuous Galerkin discretisation of a second order problem.
 #
 # ## Implementation
@@ -50,6 +50,7 @@ u = TrialFunction(space)
 v = TestFunction(space)
 x = SpatialCoordinate(space)
 exactFunction = sin(pi*x[0]) ** 2 * sin(pi*x[1])**2
+
 # %% [markdown]
 # We require that the order is 2 or greater.
 # This space is \emph{not} conforming.
@@ -113,8 +114,10 @@ for _ in range(maxRefs):
     errorH1.append( sqrt(integrate(inner(grad( solution - exactFunction),grad( solution - exactFunction) ), gridView, order = 2*(order-1) )) )
     errorH2.append( sqrt(integrate(laplace(solution - exactFunction)**2, gridView, order = 2*(order-1)) + sum(assemble(jump(grad(solution),normal)**2*avg(v)*dS).as_numpy ) + sum(assemble(inner(grad(solution),normal)**2*v*ds).as_numpy ) ))
 
+# %% {"verification": ("dirichlet","equality")}
 for i in range(len(dofs)):
     print(dofs[i], "\t", errorL2[i], "\t", errorH1[i], "\t", errorH2[i])
+
 # %% [markdown]
 # We may now plot this into graphs.
 # %%
@@ -172,6 +175,7 @@ for _ in range(maxRefs):
     errorH1.append( sqrt(integrate(inner(grad( solution - exactFunction),grad( solution - exactFunction) ), gridView, order = 2*(order-1) )) )
     errorH2.append( sqrt(integrate(laplace(solution - exactFunction)**2, gridView, order = 2*(order-1)) + sum(assemble(jump(grad(solution),normal)**2*avg(v)*dS).as_numpy ) ))
 
+# %% {"verification": ("simplysupported","equality")}
 for i in range(len(dofs)):
     print(dofs[i], "\t", errorL2[i], "\t", errorH1[i], "\t", errorH2[i])
 # %% [markdown]

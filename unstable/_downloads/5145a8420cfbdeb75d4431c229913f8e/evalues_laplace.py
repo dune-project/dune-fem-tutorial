@@ -54,7 +54,13 @@ M = assemble( inner(u,v)*dx ).as_numpy
 # %%
 from scipy.sparse.linalg import eigs
 num_sols = 10
-eigvals, eigvecs = eigs(A, M = M, sigma = 0, k = num_sols)
+v0 = np.ones(A.shape[0])
+v0 /= np.linalg.norm(v0)
+eigvals, eigvecs = eigs(A, M = M, v0 = v0, sigma = 0, k = num_sols)
+order = np.argsort(eigvals.real)
+eigvals = eigvals[order]
+eigvecs = eigvecs[:, order]
+
 # %% [markdown]
 # \texttt{sigma = 0} is used to find eigenvalues near 0, using shift-invert mode,
 # see [scipy.sparse.linalg.eigs](https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.eigs.html).
@@ -155,17 +161,31 @@ M = D * M * D
 # %% [markdown]
 # From now, all of the steps are repeated.
 # %%
-eigvals, eigvecs = eigs(A, M = M, sigma = 0, k = num_sols)
+v0 = np.ones(A.shape[0])
+v0 /= np.linalg.norm(v0)
+eigvals, eigvecs = eigs(A, M = M, v0 = v0, sigma = 0, k = num_sols)
+order = np.argsort(eigvals.real)
+eigvals = eigvals[order]
+eigvecs = eigvecs[:, order]
 solutions = [space.function(name = "eigenvalue"+str(i)) for i in range(num_sols)]
+
 # %% [markdown]
 # Let us again compare the computed eigenvalues with known eigenvalues.
 # %%
 eigvals.real
+
 # %%
 pairs = [ n**2 + m**2 for n in range(1,num_sols+1) for m in range(1,num_sols+1)]
 pairs.sort()
 reference_eigvals = [np.pi**2 * pair for pair in pairs[:num_sols] ]
 reference_eigvals
+
+# %% [markdown]
+# And print the relative errors:
+
+# %% {"verification": ("rel-error","equality")}
+print( [f"{abs((sol-ref)/ref):.6g}" for sol,ref in zip(eigvals.real,reference_eigvals)] )
+
 # %% [markdown]
 # %%
 for k in range(num_sols):

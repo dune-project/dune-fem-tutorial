@@ -25,7 +25,7 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Navier-Stokes: flow around a cylinder" href="cylinder_nb.html" />
-    <link rel="prev" title="Stokes problem with fieldsplit preconditioner (PETSc)" href="fieldsplitStokes_nb.html" /> 
+    <link rel="prev" title="Stokes problem with a fieldsplit preconditioner (PETSc)" href="fieldsplitStokes_nb.html" /> 
 </head>
 
 <body class="wy-body-for-nav"> 
@@ -81,12 +81,11 @@
 <li class="toctree-l4"><a class="reference internal" href="monolithicStokes_nb.html#Convergence-rate-check">Convergence rate check</a></li>
 </ul>
 </li>
-<li class="toctree-l3"><a class="reference internal" href="fieldsplitStokes_nb.html">Stokes problem with fieldsplit preconditioner (PETSc)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="fieldsplitStokes_nb.html">Stokes problem with a fieldsplit preconditioner (PETSc)</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">(Quasi) Stokes equations (Scipy based Uzawa scheme)</a></li>
 </ul>
 </li>
 <li class="toctree-l2"><a class="reference internal" href="cylinder_nb.html">Navier-Stokes: flow around a cylinder</a></li>
-<li class="toctree-l2"><a class="reference internal" href="mixed_poisson_nb.html">Mixed method for the Poisson equation</a></li>
 <li class="toctree-l2"><a class="reference internal" href="evalues_laplace_nb.html">Eigenvalue problems</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="evalues_laplace_nb.html#Eigenvalues-of-the-Neumann-Laplacian">Eigenvalues of the Neumann Laplacian</a></li>
 <li class="toctree-l3"><a class="reference internal" href="evalues_laplace_nb.html#Dirichlet-Eigenvalue-problem">Dirichlet Eigenvalue problem</a></li>
@@ -143,7 +142,7 @@
 <li class="toctree-l2"><a class="reference internal" href="dune-fempy_nb.html#Using-Constant-parameters-and-grid-functions-in-PDEs">Using <code class="docutils literal notranslate"><span class="pre">Constant</span></code> parameters and grid functions in PDEs</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="concepts_nb.html">General Concepts (with a time dependent problem)</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="concepts_nb.html">General Concepts (showcasing a time dependent problem)</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="concepts_nb.html#Setting-up-the-Grid">Setting up the Grid</a></li>
 <li class="toctree-l2"><a class="reference internal" href="concepts_nb.html#Grid-Functions">Grid Functions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="concepts_nb.html#Discrete-Spaces">Discrete Spaces</a></li>
@@ -211,20 +210,15 @@
 </li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="parallelrun_nb.html">Distributed Parallel Simulations</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="parallelrun_nb.html#Parallel-Crystal-Growth-Model">Parallel Crystal Growth Model</a></li>
-<li class="toctree-l3"><a class="reference internal" href="parallelrun_nb.html#Parallel-Wave-Equation">Parallel Wave Equation</a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li class="toctree-l1"><a class="reference internal" href="backuprestore_nb.html">Backup and restore (pickling)</a><ul>
+<li class="toctree-l1"><a class="reference internal" href="backuprestore_nb.html">Pickling: backup and restore</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="backuprestore_nb.html#Pickling">Pickling</a></li>
 <li class="toctree-l2"><a class="reference internal" href="backuprestore_nb.html#A-Chekpointer-class">A Chekpointer class</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="corepy.html">Using the Full Grid Interface</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="dune-corepy_nb.html">Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="dune-corepy_nb.html">Overview of the main concepts</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dune-corepy_nb.html#Dense-Vectors-and-the-Geometry-Classes">Dense Vectors and the Geometry Classes</a></li>
 <li class="toctree-l2"><a class="reference internal" href="dune-corepy_nb.html#Grid-Construction-and-Basic-Interface">Grid Construction and Basic Interface</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="dune-corepy_nb.html#Structured-grids">Structured grids</a></li>
@@ -271,12 +265,11 @@
 <li class="toctree-l3"><a class="reference internal" href="monolithicStokes_nb.html#Convergence-rate-check">Convergence rate check</a></li>
 </ul>
 </li>
-<li class="toctree-l2"><a class="reference internal" href="fieldsplitStokes_nb.html">Stokes problem with fieldsplit preconditioner (PETSc)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fieldsplitStokes_nb.html">Stokes problem with a fieldsplit preconditioner (PETSc)</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">(Quasi) Stokes equations (Scipy based Uzawa scheme)</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="cylinder_nb.html">Navier-Stokes: flow around a cylinder</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mixed_poisson_nb.html">Mixed method for the Poisson equation</a></li>
 <li class="toctree-l1"><a class="reference internal" href="evalues_laplace_nb.html">Eigenvalue problems</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="evalues_laplace_nb.html#Eigenvalues-of-the-Neumann-Laplacian">Eigenvalues of the Neumann Laplacian</a></li>
 <li class="toctree-l2"><a class="reference internal" href="evalues_laplace_nb.html#Dirichlet-Eigenvalue-problem">Dirichlet Eigenvalue problem</a></li>
@@ -295,7 +288,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="gridviews_and_adaptivity.html">Grid views and adaptivity</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="gridviews_and_adaptivity.html#overview-and-some-basic-grid-views-level-and-filtered">Overview and some basic grid views (level and filtered)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="levelgridview_nb.html">LevelGridView examples</a></li>
+<li class="toctree-l3"><a class="reference internal" href="levelgridview_nb.html"><code class="docutils literal notranslate"><span class="pre">LevelGridView</span></code> examples</a></li>
 <li class="toctree-l3"><a class="reference internal" href="filteredgridview_nb.html">FilteredGridView examples</a></li>
 </ul>
 </li>
@@ -330,7 +323,6 @@
 <li class="toctree-l2"><a class="reference internal" href="cppfunctions_nb.html">C++ Based Grid Functions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lineplot_nb.html">Sampling the Solution over a Line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mcf-algorithm_nb.html">Mean Curvature Flow (revisited)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="laplace-dwr-algorithm_nb.html">Dual Weighted Residual Estimate (revisited)</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="scheme_api.html">API for schemes and operators</a><ul>
@@ -359,8 +351,7 @@
 <li class="toctree-l2"><a class="reference internal" href="twophaseflow_nb.html#Main-program">Main program</a></li>
 </ul>
 </li>
-<li class="toctree-l1"><a class="reference internal" href="mmesh_descr.html">Mixed-dimensional PDEs: the Dune-MMesh module</a><ul>
-<li class="toctree-l2"><a class="reference internal" href="mmesh_nb.html">Dune-MMesh: Solving a Mixed-dimensional PDE</a></li>
+<li class="toctree-l1"><a class="reference internal" href="mmesh_descr.html">Mixed-dimensional PDEs: the Dune-MMesh module</a><ul class="simple">
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="landlab_descr.html">Components for the Landlab software package</a><ul>
@@ -377,20 +368,6 @@
 </ul>
 </li>
 <li class="toctree-l3"><a class="reference internal" href="overview_of_advection_solver_nb.html#A-rotating-cone">A rotating cone</a></li>
-</ul>
-</li>
-<li class="toctree-l2"><a class="reference internal" href="linear_diffusion_overland_flow_dune_nb.html">A Linear Diffusion Overland Flow Model</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="linear_diffusion_overland_flow_dune_nb.html#Overview">Overview</a><ul>
-<li class="toctree-l4"><a class="reference internal" href="linear_diffusion_overland_flow_dune_nb.html#Model">Model</a><ul>
-<li class="toctree-l5"><a class="reference internal" href="linear_diffusion_overland_flow_dune_nb.html#Flow-direction,-depth,-and-velocity">Flow direction, depth, and velocity</a></li>
-</ul>
-</li>
-<li class="toctree-l4"><a class="reference internal" href="linear_diffusion_overland_flow_dune_nb.html#Numerical-Methods">Numerical Methods</a></li>
-<li class="toctree-l4"><a class="reference internal" href="linear_diffusion_overland_flow_dune_nb.html#The-component">The component</a></li>
-</ul>
-</li>
-<li class="toctree-l3"><a class="reference internal" href="linear_diffusion_overland_flow_dune_nb.html#Example-2:-overland-flow-on-a-DEM">Example 2: overland flow on a DEM</a></li>
-<li class="toctree-l3"><a class="reference internal" href="linear_diffusion_overland_flow_dune_nb.html#References">References</a></li>
 </ul>
 </li>
 </ul>
@@ -504,7 +481,7 @@
       <li class="wy-breadcrumbs-aside">
       </li>
   </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
-        <a href="fieldsplitStokes_nb.html" class="btn btn-neutral float-left" title="Stokes problem with fieldsplit preconditioner (PETSc)" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fieldsplitStokes_nb.html" class="btn btn-neutral float-left" title="Stokes problem with a fieldsplit preconditioner (PETSc)" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="cylinder_nb.html" class="btn btn-neutral float-right" title="Navier-Stokes: flow around a cylinder" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
   </div>
   <hr/>
@@ -522,7 +499,7 @@ This document is part of the dune-fem tutorial
 <section id="(Quasi)-Stokes-equations-(Scipy-based-Uzawa-scheme)">
 <span id="index-1"></span><span id="index-0"></span><h1>(Quasi) Stokes equations (Scipy based Uzawa scheme)<a class="headerlink" href="#(Quasi)-Stokes-equations-(Scipy-based-Uzawa-scheme)" title="Link to this heading"></a></h1>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[1]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span>
@@ -649,27 +626,24 @@ This document is part of the dune-fem tutorial
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-bash buildScript.sh localfunction_7f53672c947af4bdf73147f51278a6e2_b1750cea814f2d549f5bc393244d9395
-/usr/bin/c++ -O3 -DNDEBUG  -DENABLE_PETSC=1 -DHAVE_CONFIG_H -DHAVE_GMP=1 -DHAVE_MPI=1 -DHAVE_PTSCOTCH=1 -DHAVE_QUADMATH=1 -DHAVE_SCOTCH=1 -DHAVE_SUITESPARSE_AMD=1 -DHAVE_SUITESPARSE_BTF=1 -DHAVE_SUITESPARSE_CAMD=1 -DHAVE_SUITESPARSE_CCOLAMD=1 -DHAVE_SUITESPARSE_CHOLMOD=1 -DHAVE_SUITESPARSE_COLAMD=1 -DHAVE_SUITESPARSE_KLU=1 -DHAVE_SUITESPARSE_LDL=1 -DHAVE_SUITESPARSE_SPQR=1 -DHAVE_SUITESPARSE_UMFPACK=1 -DHAVE_SUPERLU=1 -DHAVE_ZOLTAN=1 -DMPICH_SKIP_MPICXX=1 -DMPIPP_H -DMPI_NO_CPPBIND=1 -DOMPI_SKIP_MPICXX=1 -D_MPICC_H -Dlocalfunction_7f53672c947af4bdf73147f51278a6e2_b1750cea814f2d549f5bc393244d9395_EXPORTS -I/home/runner/work/dune-testpypi/dune-testpypi/dune-env/.cache/dune-py -I/home/runner/work/dune-testpypi/dune-testpypi/dune-env/.cache/dune-py/include -I/home/runner/work/dune-testpypi/dune-testpypi/dune-env/.cache/dune-py/include_private -I/usr/include/trilinos -isystem /opt/hostedtoolcache/Python/3.14.10/x64/include/python3.14 -isystem /home/runner/work/dune-testpypi/dune-testpypi/dune-env/include -isystem /home/runner/miniforge/envs/petsc/include -isystem /home/runner/work/dune-testpypi/dune-testpypi/dune-env/include/dune/python -isystem /usr/include/superlu -isystem /usr/include/suitesparse -isystem /usr/include/scotch -fopenmp -std=gnu++20 -fPIC -pthread -o CMakeFiles/localfunction_7f53672c947af4bdf73147f51278a6e2_b1750cea814f2d549f5bc393244d9395.dir/localfunction_7f53672c947af4bdf73147f51278a6e2_b1750cea814f2d549f5bc393244d9395.cc.o -c /home/runner/work/dune-testpypi/dune-testpypi/dune-env/.cache/dune-py/python/dune/generated/localfunction_7f53672c947af4bdf73147f51278a6e2_b1750cea814f2d549f5bc393244d9395.cc -MD -MT CMakeFiles/localfunction_7f53672c947af4bdf73147f51278a6e2_b1750cea814f2d549f5bc393244d9395.dir/localfunction_7f53672c947af4bdf73147f51278a6e2_b1750cea814f2d549f5bc393244d9395.cc.o -MF CMakeFiles/localfunction_7f53672c947af4bdf73147f51278a6e2_b1750cea814f2d549f5bc393244d9395.dir/localfunction_7f53672c947af4bdf73147f51278a6e2_b1750cea814f2d549f5bc393244d9395.cc.o.d
-
-0 0.05083519140846916
-1 0.0045204644581579335
-2 0.0001443814586563051
-3 6.536111368146257e-06
-4 3.4453238212677705e-07
-5 2.8767428662119348e-08
-6 1.6235031965135235e-09
-7 2.8276576180767587e-12
-8 1.2521910307320045e-13
-9 9.279809691993097e-15
-10 2.8894996934838758e-15
-11 8.49792801874865e-17
-12 2.0068996283430285e-19
+0 0.050835191408469156
+1 0.004520464458157913
+2 0.00014438145865630476
+3 6.536111368146188e-06
+4 3.445323821267696e-07
+5 2.876742866210874e-08
+6 1.6235031965124663e-09
+7 2.8276576181929647e-12
+8 1.2521910306822724e-13
+9 9.279809691993684e-15
+10 2.889499682280532e-15
+11 8.49792776824942e-17
+12 2.0068995038123595e-19
 </pre></div></div>
 </div>
 <p>Now we can easily plot the velocity magnitude and pressure</p>
 <div class="nbinput docutils container">
-<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[2]:
+<div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">fig</span> <span class="o">=</span> <span class="n">pyplot</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="mi">10</span><span class="p">))</span>
@@ -698,7 +672,7 @@ This document is part of the dune-fem tutorial
            </div>
           </div>
           <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
-        <a href="fieldsplitStokes_nb.html" class="btn btn-neutral float-left" title="Stokes problem with fieldsplit preconditioner (PETSc)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="fieldsplitStokes_nb.html" class="btn btn-neutral float-left" title="Stokes problem with a fieldsplit preconditioner (PETSc)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
         <a href="cylinder_nb.html" class="btn btn-neutral float-right" title="Navier-Stokes: flow around a cylinder" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
     </div>
 
@@ -706,7 +680,7 @@ This document is part of the dune-fem tutorial
 
   <div role="contentinfo">
     <p>&#169; Copyright 2018-2026, Andreas Dedner and Robert Klöfkorn.
-      <span class="lastupdated">Last updated on Nov 10, 2026.
+      <span class="lastupdated">Last updated on Dec 02, 2026.
       </span></p>
   </div>
 

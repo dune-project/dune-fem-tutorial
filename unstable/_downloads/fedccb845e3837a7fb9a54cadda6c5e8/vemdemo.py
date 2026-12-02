@@ -43,28 +43,45 @@ import dune.ufl
 # We use a grid build up of voronoi cells around $50$ random points
 # in the interval $[-\frac{1}{2},1]\times [-\frac{1}{2},1]$ using 100
 # iterations of Lloyd's algorithm to improve the quality of the grid.
+# Since the original seeds for the voronoi cells are random we can set
+# things up to store the generated seeds during the first call and reuse
+# the seeds in subsequent calls:
 
 # %%
-polyGrid = dune.vem.polyGrid( dune.vem.voronoiCells([[-0.5,-0.5],[1,1]], 50, lloyd=100) )
+polyGrid = dune.vem.polyGrid( dune.vem.voronoiCells([[-0.5,-0.5],[1,1]], 50,
+              load="vemdemo_seeds", lloyd=100) )
 
 # %% [markdown]
 # One can also use a standard simplex or cube grid, e.g.,
+# ```
 # polyGrid = dune.vem.polyGrid( cartesianDomain([-0.5,-0.5],[1,1],[10,10]), cubes=False)
+# ```
 #
-# In general we can construct a `polygrid` by providing a dictionary with
-# the `vertices` and the `polygons`. The `voronoiCells` function creates
+# .. note::
+#    The ``load`` of ``voronoiCells`` will
+#    generate a file ``vemdemo_seeds50.pickle``, i.e., the provided name
+#    plus the number of seeds. A rerun of the same code with a different number of seeds
+#    will produce a different seed file. If the file exists it will be used
+#    to initialize the seeds. So running the same script twice becomes
+#    reproducible. Since the generated seeds
+#    are located inside the given domain boundaries, a different name
+#    has to be used if the domain boundaries change.
+#
+# In general we can construct a ``polygrid`` by providing a dictionary with
+# the ``vertices`` and the ``polygons``. The ``voronoiCells`` function creates
 # such a dictionary using random seeds to generate voronoi cells which are
-# cut off using the provided `cartesianDomain`. The seeds can be
-# provided as list of points as second argument:
+# cut off using the provided ``cartesianDomain``. The seeds can be
+# provided as list of points as second argument instead of providing the
+# number of seeds to generate:
 # ```
-# voronoiCells(constructor, towers, fileName=None, load=False):
+# voronoiCells(constructor, towers, load=name):
 # ```
-# If a `fileName` is provided the seeds will be written to disc or if that
-# file exists they will be loaded from that file if `load=True`,
-# to make results reproducible.
+# If a string is provided for ``load`` the seeds provided as ``np.array`` in the
+# ``towers`` parameter will be written to disc or if that
+# file exists they will be loaded from that file.
 #
-# As an example an output of `voronoiCells(constructor,5)` is
-# ```
+# As an example an output of ``voronoiCells(constructor,5)`` is
+# ```python
 # {'polygons': [ [4, 5, 2, 3], [ 8, 10,  9,  7], [7, 9, 1, 3, 4],
 #                [11, 10,  8,  0], [8, 0, 6, 5, 4, 7] ],
 #  'vertices': [ [ 0.438, 1.  ],    [ 1. , -0.5 ],
@@ -251,7 +268,8 @@ solution.plot(gridLines=None)
 # %%
 L, W = 1, 0.2
 
-beamGrid = dune.vem.polyGrid( dune.vem.voronoiCells([[0,0],[L,W]], 120) )
+beamGrid = dune.vem.polyGrid( dune.vem.voronoiCells([[0,0],[L,W]], 120,
+                              lloyd=100, load="vemdemo_beam_seeds") )
 indexSet = beamGrid.indexSet
 @gridFunction(beamGrid, name="cells")
 def polygons(en,x):
@@ -346,7 +364,8 @@ ncC1testSpaces = [ [0], [order-3,order-2], [order-4] ]
 #       'exact' is smooth enough.
 
 # %%
-polyGrid = dune.vem.polyGrid( dune.vem.voronoiCells([[0,0],[1,1]], 50, lloyd=100) )
+polyGrid = dune.vem.polyGrid( dune.vem.voronoiCells([[0,0],[1,1]], 50,
+                                    lloyd=100, load="vemdemo_biharmonic_seeds") )
 space = dune.vem.vemSpace( polyGrid, order=order, testSpaces=ncC1testSpaces)
 
 x = SpatialCoordinate(space)

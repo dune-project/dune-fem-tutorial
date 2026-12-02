@@ -109,7 +109,7 @@ df = space.interpolate(initial, name="solution")
 # Finally the time loop - for the final coarsening phase (time greater than 0.8)
 # we increase the time step a bit:
 
-# %%
+# %% {"verification": ("energy","equality")}
 t.value = 0
 eps.value = 0.05
 
@@ -123,10 +123,14 @@ while t.value < 2.15:
         tau.value = 5e-02
     df_n.assign(df)
     info = scheme.solve(target=df)
+    assert info["converged"]
     t.value += tau
     count += 1
     if count % 10 == 0:
         df.plot(figure=(fig,330+pos),colorbar=None,clim=[-1,1])
         energy = dune.fem.integrate(Eint(df),order=3)
-        print("[",pos,"]",t.value,tau.value,energy,info,flush=True)
+        print("[",pos,"]",t.value,tau.value,
+              f"energy={energy:.6g}",
+              f"linear/nonlinear iterations: {info['linear_iterations']}/{info['iterations']}",
+              flush=True)
         pos += 1
