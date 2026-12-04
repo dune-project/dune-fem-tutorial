@@ -4,6 +4,7 @@ DUNE-FEM Tutorial Versions
 
 Previous versions of the DUNE-FEM tutorial:
 
+* `v2.12.0.5`_
 * `v2.12.0.4`_
 * `v2.12.0.3`_
 * `v2.12.0.2`_
@@ -15,6 +16,7 @@ Previous versions of the DUNE-FEM tutorial:
 * `v2.10.0.0`_
 * `unstable`_
 
+.. _`v2.12.0.5`: https://dune-project.github.io/dune-fem-tutorial/v2.12.0.5
 .. _`v2.12.0.4`: https://dune-project.github.io/dune-fem-tutorial/v2.12.0.4
 .. _`v2.12.0.3`: https://dune-project.github.io/dune-fem-tutorial/v2.12.0.3
 .. _`v2.12.0.2`: https://dune-project.github.io/dune-fem-tutorial/v2.12.0.2

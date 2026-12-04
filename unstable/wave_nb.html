@@ -6,16 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wave Equation: double slit domain (using mass lumping) &mdash; Tutorial for version 2.11-git</title>
+  <title>Wave Equation: double slit domain (using mass lumping) &mdash; Tutorial for version ${DUNE_FEMPY_VERSION}</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=73296829" />
 
   
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/documentation_options.js?v=bbe6ed3a"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -288,7 +289,6 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="gridviews_and_adaptivity.html">Grid views and adaptivity</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="gridviews_and_adaptivity.html#overview-and-some-basic-grid-views-level-and-filtered">Overview and some basic grid views (level and filtered)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="levelgridview_nb.html"><code class="docutils literal notranslate"><span class="pre">LevelGridView</span></code> examples</a></li>
 <li class="toctree-l3"><a class="reference internal" href="filteredgridview_nb.html">FilteredGridView examples</a></li>
 </ul>
 </li>
@@ -488,12 +488,84 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <div class="admonition note">
-<p class="admonition-title">Note</p>
-This document is part of the dune-fem tutorial
-<a href="https://doi.org/10.5281/zenodo.3706994"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.3706994.svg" alt="DOI"></a><div class="line-block">
-<div class="line">Download <em>wave</em> as <a class="reference download internal" download="" href="_downloads/34bc48825fdb637608ba279b11e66935/wave_nb.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Jupyter</span> <span class="pre">notebook</span> <span class="pre">(_nb.ipynb)</span></code></a> or as <a class="reference download internal" download="" href="_downloads/396dc5e9a5a047b44d4de4b0eb5dfd16/wave.py"><code class="xref download docutils literal notranslate"><span class="pre">Python</span> <span class="pre">script</span> <span class="pre">(.py)</span></code></a></div>
+  <div class="tutorial-materials docutils container">
+<p><strong>Tutorial materials</strong></p>
+This document is part of the dune-fem tutorial.
+  <a href="https://doi.org/10.5281/zenodo.3706994">
+    <img src="https://zenodo.org/badge/DOI/10.5281/zenodo.3706994.svg"
+         alt="DOI">
+  </a><div class="line-block">
+<div class="line">Download <em>wave</em> as
+<a class="reference download internal" download="" href="_downloads/34bc48825fdb637608ba279b11e66935/wave_nb.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Jupyter</span> <span class="pre">notebook</span> <span class="pre">(.ipynb)</span></code></a>
+or as
+<a class="reference download internal" download="" href="_downloads/396dc5e9a5a047b44d4de4b0eb5dfd16/wave.py"><code class="xref download docutils literal notranslate"><span class="pre">Python</span> <span class="pre">script</span> <span class="pre">(with</span> <span class="pre">markdown</span> <span class="pre">comments)</span> <span class="pre">(.py)</span></code></a>.</div>
 </div>
+<details class="collapsed-source"><summary style="cursor:pointer;font-size:1.15em;font-weight:700;color:#174a6e;background:#eaf3f8;border:1px solid #9bbccc;border-radius:4px;padding:0.6em 0.8em;">View Python source (code only)</summary>
+<p>Download code only <a class="reference download internal" download="" href="_downloads/ddeb911181626217d6badac6238888c4/wave_script.py"><code class="xref download docutils literal notranslate"><span class="pre">wave_script.py</span></code></a></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+<span class="linenos"> 2</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="linenos"> 3</span><span class="kn">import</span><span class="w"> </span><span class="nn">dune.fem</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fem</span>
+<span class="linenos"> 4</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">reader</span>
+<span class="linenos"> 5</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.alugrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">aluConformGrid</span> <span class="k">as</span> <span class="n">leafGridView</span>
+<span class="linenos"> 6</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.space</span><span class="w"> </span><span class="kn">import</span> <span class="n">lagrange</span> <span class="k">as</span> <span class="n">solutionSpace</span>
+<span class="linenos"> 7</span><span class="kn">from</span><span class="w"> </span><span class="nn">ufl</span><span class="w"> </span><span class="kn">import</span> <span class="n">TrialFunction</span><span class="p">,</span> <span class="n">TestFunction</span><span class="p">,</span> <span class="n">SpatialCoordinate</span><span class="p">,</span> <span class="n">grad</span><span class="p">,</span> <span class="n">dot</span><span class="p">,</span> <span class="n">dx</span>
+<span class="linenos"> 8</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.ufl</span><span class="w"> </span><span class="kn">import</span> <span class="n">Constant</span><span class="p">,</span> <span class="n">BoxDirichletBC</span><span class="p">,</span> <span class="n">DirichletBC</span>
+<span class="linenos"> 9</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.scheme</span><span class="w"> </span><span class="kn">import</span> <span class="n">galerkin</span>
+<span class="linenos">10</span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">dia_matrix</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="n">T</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="linenos">13</span><span class="n">dt</span> <span class="o">=</span> <span class="mf">0.005</span>
+<span class="linenos">14</span><span class="n">t</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">15</span><span class="n">domain</span> <span class="o">=</span> <span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">meshio</span><span class="p">,</span> <span class="s2">"wave_tank.msh"</span><span class="p">)</span>
+<span class="linenos">16</span><span class="n">gridView</span>  <span class="o">=</span> <span class="n">leafGridView</span><span class="p">(</span> <span class="n">domain</span><span class="p">,</span> <span class="n">dimgrid</span><span class="o">=</span><span class="mi">2</span> <span class="p">)</span>
+<span class="linenos">17</span><span class="n">gridView</span><span class="o">.</span><span class="n">hierarchicalGrid</span><span class="o">.</span><span class="n">loadBalance</span><span class="p">()</span>
+<span class="linenos">18</span><span class="n">V</span> <span class="o">=</span> <span class="n">solutionSpace</span><span class="p">(</span><span class="n">gridView</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">storage</span><span class="o">=</span><span class="s2">"numpy"</span><span class="p">)</span>
+<span class="linenos">19</span><span class="n">u</span>    <span class="o">=</span> <span class="n">TrialFunction</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
+<span class="linenos">20</span><span class="n">v</span>    <span class="o">=</span> <span class="n">TestFunction</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
+<span class="linenos">21</span><span class="n">x</span>    <span class="o">=</span> <span class="n">SpatialCoordinate</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
+<span class="linenos">22</span><span class="n">p</span>      <span class="o">=</span> <span class="n">V</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="s2">"p"</span><span class="p">)</span>
+<span class="linenos">23</span><span class="n">phi</span>    <span class="o">=</span> <span class="n">V</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="s2">"phi"</span><span class="p">)</span>
+<span class="linenos">24</span><span class="n">pVec</span>   <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">as_numpy</span>
+<span class="linenos">25</span><span class="n">phiVec</span> <span class="o">=</span> <span class="n">phi</span><span class="o">.</span><span class="n">as_numpy</span>
+<span class="linenos">26</span><span class="n">p_in</span> <span class="o">=</span> <span class="n">Constant</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"g"</span><span class="p">)</span>
+<span class="linenos">27</span><span class="c1"># bc   = DirichletBC(V, p_in, conditional(x[0]&lt;1e-10,1,0))</span>
+<span class="linenos">28</span><span class="c1"># bc   = BoxDirichletBC(V, p_in, [None,None],[0,None], eps=1e-10)</span>
+<span class="linenos">29</span><span class="n">bc</span>   <span class="o">=</span> <span class="n">DirichletBC</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">p_in</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">30</span><span class="n">op</span>        <span class="o">=</span> <span class="n">galerkin</span><span class="p">([</span><span class="n">dot</span><span class="p">(</span><span class="n">grad</span><span class="p">(</span><span class="n">u</span><span class="p">),</span><span class="n">grad</span><span class="p">(</span><span class="n">v</span><span class="p">))</span><span class="o">*</span><span class="n">dx</span><span class="o">==</span><span class="mi">0</span><span class="p">,</span><span class="n">bc</span><span class="p">])</span>
+<span class="linenos">31</span><span class="n">S</span>         <span class="o">=</span> <span class="n">op</span><span class="o">.</span><span class="n">linear</span><span class="p">()</span><span class="o">.</span><span class="n">as_numpy</span>
+<span class="linenos">32</span><span class="n">lapPhi</span>    <span class="o">=</span> <span class="n">V</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="s2">"e"</span><span class="p">)</span>
+<span class="linenos">33</span><span class="n">lapPhiVec</span> <span class="o">=</span> <span class="n">lapPhi</span><span class="o">.</span><span class="n">as_numpy</span>
+<span class="linenos">34</span><span class="n">M</span> <span class="o">=</span> <span class="n">galerkin</span><span class="p">(</span><span class="n">u</span><span class="o">*</span><span class="n">v</span><span class="o">*</span><span class="n">dx</span><span class="o">==</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">linear</span><span class="p">()</span><span class="o">.</span><span class="n">as_numpy</span>
+<span class="linenos">35</span><span class="n">diag</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">36</span><span class="n">lumping</span> <span class="o">=</span> <span class="n">galerkin</span><span class="p">(</span><span class="n">u</span><span class="o">*</span><span class="n">v</span><span class="o">*</span><span class="n">dx</span><span class="o">==</span><span class="mi">0</span><span class="p">)</span>
+<span class="linenos">37</span><span class="n">lumped</span> <span class="o">=</span> <span class="n">lapPhi</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="linenos">38</span><span class="n">lumping</span><span class="p">(</span><span class="n">lapPhi</span><span class="p">,</span><span class="n">lumped</span><span class="p">)</span>       <span class="c1"># note that lapPhi=1</span>
+<span class="linenos">39</span><span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">lumped</span><span class="o">.</span><span class="n">as_numpy</span><span class="p">)</span>
+<span class="linenos">40</span><span class="n">M</span> <span class="o">=</span> <span class="n">dia_matrix</span><span class="p">(([</span><span class="n">dt</span><span class="o">/</span><span class="n">lumped</span><span class="o">.</span><span class="n">as_numpy</span><span class="p">],[</span><span class="mi">0</span><span class="p">]),</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">N</span><span class="p">,</span><span class="n">N</span><span class="p">)</span> <span class="p">)</span>
+<span class="linenos">41</span><span class="n">S1</span> <span class="o">=</span> <span class="n">M</span><span class="o">*</span><span class="n">S</span>
+<span class="linenos">42</span><span class="n">lumping</span> <span class="o">=</span> <span class="n">galerkin</span><span class="p">(</span><span class="n">u</span><span class="o">*</span><span class="n">v</span><span class="o">*</span><span class="n">dx</span><span class="p">(</span><span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s2">"quadrature_rule"</span><span class="p">:</span><span class="s2">"lumped"</span><span class="p">})</span><span class="o">==</span><span class="mi">0</span><span class="p">)</span>
+<span class="linenos">43</span><span class="n">lumped</span> <span class="o">=</span> <span class="n">lumping</span><span class="o">.</span><span class="n">linear</span><span class="p">()</span><span class="o">.</span><span class="n">as_numpy</span><span class="o">.</span><span class="n">diagonal</span><span class="p">()</span>
+<span class="linenos">44</span><span class="n">M</span> <span class="o">=</span> <span class="n">dia_matrix</span><span class="p">(([</span><span class="n">dt</span><span class="o">/</span><span class="n">lumped</span><span class="p">],[</span><span class="mi">0</span><span class="p">]),</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">N</span><span class="p">,</span><span class="n">N</span><span class="p">)</span> <span class="p">)</span>
+<span class="linenos">45</span><span class="n">S2</span> <span class="o">=</span> <span class="n">M</span><span class="o">*</span><span class="n">S</span>
+<span class="linenos">46</span><span class="k">while</span> <span class="n">t</span> <span class="o">&lt;=</span> <span class="n">T</span><span class="p">:</span>
+<span class="linenos">47</span>    <span class="c1"># first phi update (two possible approaches doing the same thing...)</span>
+<span class="linenos">48</span>    <span class="c1"># phiVec[:] -= pVec[:]*dt/2</span>
+<span class="linenos">49</span>    <span class="n">phi</span><span class="o">.</span><span class="n">axpy</span><span class="p">(</span><span class="o">-</span><span class="n">dt</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+<span class="linenos">50</span>    <span class="c1"># multiply p with S and set values on the Dirichlet boundary</span>
+<span class="linenos">51</span>    <span class="n">pVec</span><span class="p">[:]</span> <span class="o">+=</span> <span class="n">S2</span><span class="o">*</span><span class="n">phiVec</span><span class="p">[:]</span>
+<span class="linenos">52</span>    <span class="n">p_in</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="mi">5</span><span class="o">*</span><span class="n">t</span><span class="p">)</span>
+<span class="linenos">53</span>    <span class="n">op</span><span class="o">.</span><span class="n">setConstraints</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<span class="linenos">54</span>    <span class="c1"># second phi update</span>
+<span class="linenos">55</span>    <span class="n">phiVec</span><span class="p">[:]</span> <span class="o">-=</span> <span class="n">pVec</span><span class="p">[:]</span><span class="o">*</span><span class="n">dt</span><span class="o">/</span><span class="mi">2</span>
+<span class="linenos">56</span>    <span class="c1"># phi.axpy(-dt/2, p)</span>
+<span class="linenos">57</span>    <span class="c1"># check for instabilities</span>
+<span class="linenos">58</span>    <span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">pVec</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mi">3</span>
+<span class="linenos">59</span>    <span class="c1"># update time</span>
+<span class="linenos">60</span>    <span class="n">t</span> <span class="o">+=</span> <span class="n">dt</span>
+<span class="linenos">61</span><span class="n">p</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">gridLines</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">clim</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">0.25</span><span class="p">,</span><span class="mf">0.25</span><span class="p">],</span> <span class="n">figure</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">10</span><span class="p">)))</span>
+</pre></div>
+</div>
+</details>
 </div>
 <section id="Wave-Equation:-double-slit-domain-(using-mass-lumping)">
 <span id="index-0"></span><h1>Wave Equation: double slit domain (using mass lumping)<a class="headerlink" href="#Wave-Equation:-double-slit-domain-(using-mass-lumping)" title="Link to this heading"></a></h1>
@@ -667,12 +739,84 @@ g(t^{n+1}) & \text{on }\Gamma_D
 </div>
 </div>
 </section>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-This document is part of the dune-fem tutorial
-<a href="https://doi.org/10.5281/zenodo.3706994"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.3706994.svg" alt="DOI"></a><div class="line-block">
-<div class="line">Download <em>wave</em> as <a class="reference download internal" download="" href="_downloads/34bc48825fdb637608ba279b11e66935/wave_nb.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Jupyter</span> <span class="pre">notebook</span> <span class="pre">(.ipynb)</span></code></a> or as <a class="reference download internal" download="" href="_downloads/396dc5e9a5a047b44d4de4b0eb5dfd16/wave.py"><code class="xref download docutils literal notranslate"><span class="pre">Python</span> <span class="pre">script</span> <span class="pre">(.py)</span></code></a></div>
+<div class="tutorial-materials docutils container">
+<p><strong>Tutorial materials</strong></p>
+This document is part of the dune-fem tutorial.
+  <a href="https://doi.org/10.5281/zenodo.3706994">
+    <img src="https://zenodo.org/badge/DOI/10.5281/zenodo.3706994.svg"
+         alt="DOI">
+  </a><div class="line-block">
+<div class="line">Download <em>wave</em> as
+<a class="reference download internal" download="" href="_downloads/34bc48825fdb637608ba279b11e66935/wave_nb.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Jupyter</span> <span class="pre">notebook</span> <span class="pre">(.ipynb)</span></code></a>
+or as
+<a class="reference download internal" download="" href="_downloads/396dc5e9a5a047b44d4de4b0eb5dfd16/wave.py"><code class="xref download docutils literal notranslate"><span class="pre">Python</span> <span class="pre">script</span> <span class="pre">(with</span> <span class="pre">markdown</span> <span class="pre">comments)</span> <span class="pre">(.py)</span></code></a>.</div>
 </div>
+<details class="collapsed-source"><summary style="cursor:pointer;font-size:1.15em;font-weight:700;color:#174a6e;background:#eaf3f8;border:1px solid #9bbccc;border-radius:4px;padding:0.6em 0.8em;">View Python source (code only)</summary>
+<p>Download code only <a class="reference download internal" download="" href="_downloads/ddeb911181626217d6badac6238888c4/wave_script.py"><code class="xref download docutils literal notranslate"><span class="pre">wave_script.py</span></code></a></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+<span class="linenos"> 2</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="linenos"> 3</span><span class="kn">import</span><span class="w"> </span><span class="nn">dune.fem</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fem</span>
+<span class="linenos"> 4</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">reader</span>
+<span class="linenos"> 5</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.alugrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">aluConformGrid</span> <span class="k">as</span> <span class="n">leafGridView</span>
+<span class="linenos"> 6</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.space</span><span class="w"> </span><span class="kn">import</span> <span class="n">lagrange</span> <span class="k">as</span> <span class="n">solutionSpace</span>
+<span class="linenos"> 7</span><span class="kn">from</span><span class="w"> </span><span class="nn">ufl</span><span class="w"> </span><span class="kn">import</span> <span class="n">TrialFunction</span><span class="p">,</span> <span class="n">TestFunction</span><span class="p">,</span> <span class="n">SpatialCoordinate</span><span class="p">,</span> <span class="n">grad</span><span class="p">,</span> <span class="n">dot</span><span class="p">,</span> <span class="n">dx</span>
+<span class="linenos"> 8</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.ufl</span><span class="w"> </span><span class="kn">import</span> <span class="n">Constant</span><span class="p">,</span> <span class="n">BoxDirichletBC</span><span class="p">,</span> <span class="n">DirichletBC</span>
+<span class="linenos"> 9</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.scheme</span><span class="w"> </span><span class="kn">import</span> <span class="n">galerkin</span>
+<span class="linenos">10</span><span class="kn">from</span><span class="w"> </span><span class="nn">scipy.sparse</span><span class="w"> </span><span class="kn">import</span> <span class="n">dia_matrix</span>
+<span class="linenos">11</span>
+<span class="linenos">12</span><span class="n">T</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="linenos">13</span><span class="n">dt</span> <span class="o">=</span> <span class="mf">0.005</span>
+<span class="linenos">14</span><span class="n">t</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">15</span><span class="n">domain</span> <span class="o">=</span> <span class="p">(</span><span class="n">reader</span><span class="o">.</span><span class="n">meshio</span><span class="p">,</span> <span class="s2">"wave_tank.msh"</span><span class="p">)</span>
+<span class="linenos">16</span><span class="n">gridView</span>  <span class="o">=</span> <span class="n">leafGridView</span><span class="p">(</span> <span class="n">domain</span><span class="p">,</span> <span class="n">dimgrid</span><span class="o">=</span><span class="mi">2</span> <span class="p">)</span>
+<span class="linenos">17</span><span class="n">gridView</span><span class="o">.</span><span class="n">hierarchicalGrid</span><span class="o">.</span><span class="n">loadBalance</span><span class="p">()</span>
+<span class="linenos">18</span><span class="n">V</span> <span class="o">=</span> <span class="n">solutionSpace</span><span class="p">(</span><span class="n">gridView</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span> <span class="n">storage</span><span class="o">=</span><span class="s2">"numpy"</span><span class="p">)</span>
+<span class="linenos">19</span><span class="n">u</span>    <span class="o">=</span> <span class="n">TrialFunction</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
+<span class="linenos">20</span><span class="n">v</span>    <span class="o">=</span> <span class="n">TestFunction</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
+<span class="linenos">21</span><span class="n">x</span>    <span class="o">=</span> <span class="n">SpatialCoordinate</span><span class="p">(</span><span class="n">V</span><span class="p">)</span>
+<span class="linenos">22</span><span class="n">p</span>      <span class="o">=</span> <span class="n">V</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="s2">"p"</span><span class="p">)</span>
+<span class="linenos">23</span><span class="n">phi</span>    <span class="o">=</span> <span class="n">V</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="s2">"phi"</span><span class="p">)</span>
+<span class="linenos">24</span><span class="n">pVec</span>   <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">as_numpy</span>
+<span class="linenos">25</span><span class="n">phiVec</span> <span class="o">=</span> <span class="n">phi</span><span class="o">.</span><span class="n">as_numpy</span>
+<span class="linenos">26</span><span class="n">p_in</span> <span class="o">=</span> <span class="n">Constant</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"g"</span><span class="p">)</span>
+<span class="linenos">27</span><span class="c1"># bc   = DirichletBC(V, p_in, conditional(x[0]&lt;1e-10,1,0))</span>
+<span class="linenos">28</span><span class="c1"># bc   = BoxDirichletBC(V, p_in, [None,None],[0,None], eps=1e-10)</span>
+<span class="linenos">29</span><span class="n">bc</span>   <span class="o">=</span> <span class="n">DirichletBC</span><span class="p">(</span><span class="n">V</span><span class="p">,</span> <span class="n">p_in</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="linenos">30</span><span class="n">op</span>        <span class="o">=</span> <span class="n">galerkin</span><span class="p">([</span><span class="n">dot</span><span class="p">(</span><span class="n">grad</span><span class="p">(</span><span class="n">u</span><span class="p">),</span><span class="n">grad</span><span class="p">(</span><span class="n">v</span><span class="p">))</span><span class="o">*</span><span class="n">dx</span><span class="o">==</span><span class="mi">0</span><span class="p">,</span><span class="n">bc</span><span class="p">])</span>
+<span class="linenos">31</span><span class="n">S</span>         <span class="o">=</span> <span class="n">op</span><span class="o">.</span><span class="n">linear</span><span class="p">()</span><span class="o">.</span><span class="n">as_numpy</span>
+<span class="linenos">32</span><span class="n">lapPhi</span>    <span class="o">=</span> <span class="n">V</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="n">name</span><span class="o">=</span><span class="s2">"e"</span><span class="p">)</span>
+<span class="linenos">33</span><span class="n">lapPhiVec</span> <span class="o">=</span> <span class="n">lapPhi</span><span class="o">.</span><span class="n">as_numpy</span>
+<span class="linenos">34</span><span class="n">M</span> <span class="o">=</span> <span class="n">galerkin</span><span class="p">(</span><span class="n">u</span><span class="o">*</span><span class="n">v</span><span class="o">*</span><span class="n">dx</span><span class="o">==</span><span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">linear</span><span class="p">()</span><span class="o">.</span><span class="n">as_numpy</span>
+<span class="linenos">35</span><span class="n">diag</span> <span class="o">=</span> <span class="n">M</span><span class="o">.</span><span class="n">sum</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">36</span><span class="n">lumping</span> <span class="o">=</span> <span class="n">galerkin</span><span class="p">(</span><span class="n">u</span><span class="o">*</span><span class="n">v</span><span class="o">*</span><span class="n">dx</span><span class="o">==</span><span class="mi">0</span><span class="p">)</span>
+<span class="linenos">37</span><span class="n">lumped</span> <span class="o">=</span> <span class="n">lapPhi</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+<span class="linenos">38</span><span class="n">lumping</span><span class="p">(</span><span class="n">lapPhi</span><span class="p">,</span><span class="n">lumped</span><span class="p">)</span>       <span class="c1"># note that lapPhi=1</span>
+<span class="linenos">39</span><span class="n">N</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">lumped</span><span class="o">.</span><span class="n">as_numpy</span><span class="p">)</span>
+<span class="linenos">40</span><span class="n">M</span> <span class="o">=</span> <span class="n">dia_matrix</span><span class="p">(([</span><span class="n">dt</span><span class="o">/</span><span class="n">lumped</span><span class="o">.</span><span class="n">as_numpy</span><span class="p">],[</span><span class="mi">0</span><span class="p">]),</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">N</span><span class="p">,</span><span class="n">N</span><span class="p">)</span> <span class="p">)</span>
+<span class="linenos">41</span><span class="n">S1</span> <span class="o">=</span> <span class="n">M</span><span class="o">*</span><span class="n">S</span>
+<span class="linenos">42</span><span class="n">lumping</span> <span class="o">=</span> <span class="n">galerkin</span><span class="p">(</span><span class="n">u</span><span class="o">*</span><span class="n">v</span><span class="o">*</span><span class="n">dx</span><span class="p">(</span><span class="n">metadata</span><span class="o">=</span><span class="p">{</span><span class="s2">"quadrature_rule"</span><span class="p">:</span><span class="s2">"lumped"</span><span class="p">})</span><span class="o">==</span><span class="mi">0</span><span class="p">)</span>
+<span class="linenos">43</span><span class="n">lumped</span> <span class="o">=</span> <span class="n">lumping</span><span class="o">.</span><span class="n">linear</span><span class="p">()</span><span class="o">.</span><span class="n">as_numpy</span><span class="o">.</span><span class="n">diagonal</span><span class="p">()</span>
+<span class="linenos">44</span><span class="n">M</span> <span class="o">=</span> <span class="n">dia_matrix</span><span class="p">(([</span><span class="n">dt</span><span class="o">/</span><span class="n">lumped</span><span class="p">],[</span><span class="mi">0</span><span class="p">]),</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">N</span><span class="p">,</span><span class="n">N</span><span class="p">)</span> <span class="p">)</span>
+<span class="linenos">45</span><span class="n">S2</span> <span class="o">=</span> <span class="n">M</span><span class="o">*</span><span class="n">S</span>
+<span class="linenos">46</span><span class="k">while</span> <span class="n">t</span> <span class="o">&lt;=</span> <span class="n">T</span><span class="p">:</span>
+<span class="linenos">47</span>    <span class="c1"># first phi update (two possible approaches doing the same thing...)</span>
+<span class="linenos">48</span>    <span class="c1"># phiVec[:] -= pVec[:]*dt/2</span>
+<span class="linenos">49</span>    <span class="n">phi</span><span class="o">.</span><span class="n">axpy</span><span class="p">(</span><span class="o">-</span><span class="n">dt</span><span class="o">/</span><span class="mi">2</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+<span class="linenos">50</span>    <span class="c1"># multiply p with S and set values on the Dirichlet boundary</span>
+<span class="linenos">51</span>    <span class="n">pVec</span><span class="p">[:]</span> <span class="o">+=</span> <span class="n">S2</span><span class="o">*</span><span class="n">phiVec</span><span class="p">[:]</span>
+<span class="linenos">52</span>    <span class="n">p_in</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">sin</span><span class="p">(</span><span class="mi">2</span><span class="o">*</span><span class="n">np</span><span class="o">.</span><span class="n">pi</span><span class="o">*</span><span class="mi">5</span><span class="o">*</span><span class="n">t</span><span class="p">)</span>
+<span class="linenos">53</span>    <span class="n">op</span><span class="o">.</span><span class="n">setConstraints</span><span class="p">(</span><span class="n">p</span><span class="p">)</span>
+<span class="linenos">54</span>    <span class="c1"># second phi update</span>
+<span class="linenos">55</span>    <span class="n">phiVec</span><span class="p">[:]</span> <span class="o">-=</span> <span class="n">pVec</span><span class="p">[:]</span><span class="o">*</span><span class="n">dt</span><span class="o">/</span><span class="mi">2</span>
+<span class="linenos">56</span>    <span class="c1"># phi.axpy(-dt/2, p)</span>
+<span class="linenos">57</span>    <span class="c1"># check for instabilities</span>
+<span class="linenos">58</span>    <span class="k">assert</span> <span class="n">np</span><span class="o">.</span><span class="n">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">pVec</span><span class="p">))</span> <span class="o">&lt;</span> <span class="mi">3</span>
+<span class="linenos">59</span>    <span class="c1"># update time</span>
+<span class="linenos">60</span>    <span class="n">t</span> <span class="o">+=</span> <span class="n">dt</span>
+<span class="linenos">61</span><span class="n">p</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">gridLines</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">clim</span><span class="o">=</span><span class="p">[</span><span class="o">-</span><span class="mf">0.25</span><span class="p">,</span><span class="mf">0.25</span><span class="p">],</span> <span class="n">figure</span><span class="o">=</span><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span><span class="mi">10</span><span class="p">)))</span>
+</pre></div>
+</div>
+</details>
 </div>
 
 
@@ -687,7 +831,7 @@ This document is part of the dune-fem tutorial
 
   <div role="contentinfo">
     <p>&#169; Copyright 2018-2026, Andreas Dedner and Robert Klöfkorn.
-      <span class="lastupdated">Last updated on Dec 03, 2026.
+      <span class="lastupdated">Last updated on Dec 04, 2026.
       </span></p>
   </div>
 

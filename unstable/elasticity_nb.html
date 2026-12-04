@@ -6,16 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Linear Elasticity: a deformed beam &mdash; Tutorial for version 2.11-git</title>
+  <title>Linear Elasticity: a deformed beam &mdash; Tutorial for version ${DUNE_FEMPY_VERSION}</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=73296829" />
 
   
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/documentation_options.js?v=bbe6ed3a"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -288,7 +289,6 @@
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="gridviews_and_adaptivity.html">Grid views and adaptivity</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="gridviews_and_adaptivity.html#overview-and-some-basic-grid-views-level-and-filtered">Overview and some basic grid views (level and filtered)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="levelgridview_nb.html"><code class="docutils literal notranslate"><span class="pre">LevelGridView</span></code> examples</a></li>
 <li class="toctree-l3"><a class="reference internal" href="filteredgridview_nb.html">FilteredGridView examples</a></li>
 </ul>
 </li>
@@ -488,12 +488,58 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <div class="admonition note">
-<p class="admonition-title">Note</p>
-This document is part of the dune-fem tutorial
-<a href="https://doi.org/10.5281/zenodo.3706994"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.3706994.svg" alt="DOI"></a><div class="line-block">
-<div class="line">Download <em>elasticity</em> as <a class="reference download internal" download="" href="_downloads/1617af62abdf5dd9392e614dcc8d857e/elasticity_nb.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Jupyter</span> <span class="pre">notebook</span> <span class="pre">(_nb.ipynb)</span></code></a> or as <a class="reference download internal" download="" href="_downloads/7305158b2468d1db308a3bb612f25421/elasticity.py"><code class="xref download docutils literal notranslate"><span class="pre">Python</span> <span class="pre">script</span> <span class="pre">(.py)</span></code></a></div>
+  <div class="tutorial-materials docutils container">
+<p><strong>Tutorial materials</strong></p>
+This document is part of the dune-fem tutorial.
+  <a href="https://doi.org/10.5281/zenodo.3706994">
+    <img src="https://zenodo.org/badge/DOI/10.5281/zenodo.3706994.svg"
+         alt="DOI">
+  </a><div class="line-block">
+<div class="line">Download <em>elasticity</em> as
+<a class="reference download internal" download="" href="_downloads/1617af62abdf5dd9392e614dcc8d857e/elasticity_nb.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Jupyter</span> <span class="pre">notebook</span> <span class="pre">(.ipynb)</span></code></a>
+or as
+<a class="reference download internal" download="" href="_downloads/7305158b2468d1db308a3bb612f25421/elasticity.py"><code class="xref download docutils literal notranslate"><span class="pre">Python</span> <span class="pre">script</span> <span class="pre">(with</span> <span class="pre">markdown</span> <span class="pre">comments)</span> <span class="pre">(.py)</span></code></a>.</div>
 </div>
+<details class="collapsed-source"><summary style="cursor:pointer;font-size:1.15em;font-weight:700;color:#174a6e;background:#eaf3f8;border:1px solid #9bbccc;border-radius:4px;padding:0.6em 0.8em;">View Python source (code only)</summary>
+<p>Download code only <a class="reference download internal" download="" href="_downloads/3d600fb48585364ba03436e40e8714d6/elasticity_script.py"><code class="xref download docutils literal notranslate"><span class="pre">elasticity_script.py</span></code></a></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span>
+<span class="linenos"> 2</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plotPointData</span> <span class="k">as</span> <span class="n">plot</span>
+<span class="linenos"> 3</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">structuredGrid</span> <span class="k">as</span> <span class="n">leafGridView</span>
+<span class="linenos"> 4</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.space</span><span class="w"> </span><span class="kn">import</span> <span class="n">lagrange</span> <span class="k">as</span> <span class="n">solutionSpace</span>
+<span class="linenos"> 5</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.scheme</span><span class="w"> </span><span class="kn">import</span> <span class="n">galerkin</span> <span class="k">as</span> <span class="n">solutionScheme</span>
+<span class="linenos"> 6</span><span class="kn">from</span><span class="w"> </span><span class="nn">ufl</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="linenos"> 7</span><span class="kn">import</span><span class="w"> </span><span class="nn">dune.ufl</span>
+<span class="linenos"> 8</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.view</span><span class="w"> </span><span class="kn">import</span> <span class="n">geometryGridView</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="n">gridView</span> <span class="o">=</span> <span class="n">leafGridView</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">],</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">15</span><span class="p">])</span>
+<span class="linenos">11</span><span class="n">space</span> <span class="o">=</span> <span class="n">solutionSpace</span><span class="p">(</span><span class="n">gridView</span><span class="p">,</span> <span class="n">dimRange</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">storage</span><span class="o">=</span><span class="s2">"istl"</span><span class="p">)</span>
+<span class="linenos">12</span><span class="n">displacement</span> <span class="o">=</span> <span class="n">space</span><span class="o">.</span><span class="n">interpolate</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"displacement"</span><span class="p">)</span>
+<span class="linenos">13</span><span class="n">x</span> <span class="o">=</span> <span class="n">SpatialCoordinate</span><span class="p">(</span><span class="n">space</span><span class="p">)</span>
+<span class="linenos">14</span><span class="n">dbc</span> <span class="o">=</span> <span class="n">dune</span><span class="o">.</span><span class="n">ufl</span><span class="o">.</span><span class="n">DirichletBC</span><span class="p">(</span><span class="n">space</span><span class="p">,</span> <span class="n">as_vector</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]),</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">&lt;</span><span class="mf">1e-10</span><span class="p">)</span>
+<span class="linenos">15</span><span class="n">lamb</span> <span class="o">=</span> <span class="mf">0.1</span>     <span class="c1"># 1st Lamé coefficient (\lambda)</span>
+<span class="linenos">16</span><span class="n">mu</span>   <span class="o">=</span> <span class="mi">1</span>       <span class="c1"># 2nd Lamé coefficient (\mu)</span>
+<span class="linenos">17</span><span class="n">rho</span>  <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="mf">1000.</span> <span class="c1"># material density</span>
+<span class="linenos">18</span><span class="n">g</span>    <span class="o">=</span> <span class="mf">9.8</span>     <span class="c1"># gravitational acceleration</span>
+<span class="linenos">19</span><span class="n">epsilon</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">nabla_grad</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">+</span> <span class="n">nabla_grad</span><span class="p">(</span><span class="n">u</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+<span class="linenos">20</span><span class="n">sigma</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="n">lamb</span><span class="o">*</span><span class="n">nabla_div</span><span class="p">(</span><span class="n">u</span><span class="p">)</span><span class="o">*</span><span class="n">Identity</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">mu</span><span class="o">*</span><span class="n">epsilon</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span class="linenos">21</span><span class="n">forcing</span> <span class="o">=</span> <span class="n">dune</span><span class="o">.</span><span class="n">ufl</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="n">rho</span><span class="o">*</span><span class="n">g</span><span class="p">],</span> <span class="s2">"forcing"</span><span class="p">)</span>
+<span class="linenos">22</span><span class="n">u</span> <span class="o">=</span> <span class="n">TrialFunction</span><span class="p">(</span><span class="n">space</span><span class="p">)</span>
+<span class="linenos">23</span><span class="n">v</span> <span class="o">=</span> <span class="n">TestFunction</span><span class="p">(</span><span class="n">space</span><span class="p">)</span>
+<span class="linenos">24</span><span class="n">equation</span> <span class="o">=</span> <span class="n">inner</span><span class="p">(</span><span class="n">sigma</span><span class="p">(</span><span class="n">u</span><span class="p">),</span> <span class="n">epsilon</span><span class="p">(</span><span class="n">v</span><span class="p">))</span><span class="o">*</span><span class="n">dx</span> <span class="o">==</span> <span class="n">dot</span><span class="p">(</span><span class="n">forcing</span><span class="p">,</span><span class="n">v</span><span class="p">)</span><span class="o">*</span><span class="n">dx</span>
+<span class="linenos">25</span><span class="n">scheme</span> <span class="o">=</span> <span class="n">solutionScheme</span><span class="p">([</span><span class="n">equation</span><span class="p">,</span> <span class="n">dbc</span><span class="p">],</span> <span class="n">solver</span><span class="o">=</span><span class="s1">'cg'</span><span class="p">,</span>
+<span class="linenos">26</span>            <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"linear.preconditioning.method"</span><span class="p">:</span> <span class="s2">"ilu"</span><span class="p">}</span> <span class="p">)</span>
+<span class="linenos">27</span><span class="n">info</span> <span class="o">=</span> <span class="n">scheme</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">displacement</span><span class="p">)</span>
+<span class="linenos">28</span><span class="n">fig</span> <span class="o">=</span> <span class="n">pyplot</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="mi">10</span><span class="p">))</span>
+<span class="linenos">29</span><span class="n">displacement</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">gridLines</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">figure</span><span class="o">=</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="mi">121</span><span class="p">),</span> <span class="n">colorbar</span><span class="o">=</span><span class="s2">"horizontal"</span><span class="p">)</span>
+<span class="linenos">30</span><span class="n">s</span> <span class="o">=</span> <span class="n">sigma</span><span class="p">(</span><span class="n">displacement</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="mf">1.</span><span class="o">/</span><span class="mi">3</span><span class="p">)</span><span class="o">*</span><span class="n">tr</span><span class="p">(</span><span class="n">sigma</span><span class="p">(</span><span class="n">displacement</span><span class="p">))</span><span class="o">*</span><span class="n">Identity</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">31</span><span class="n">von_Mises</span> <span class="o">=</span> <span class="n">sqrt</span><span class="p">(</span><span class="mf">3.</span><span class="o">/</span><span class="mi">2</span><span class="o">*</span><span class="n">inner</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span>
+<span class="linenos">32</span><span class="n">plot</span><span class="p">(</span><span class="n">von_Mises</span><span class="p">,</span> <span class="n">gridView</span><span class="o">=</span><span class="n">gridView</span><span class="p">,</span> <span class="n">gridLines</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">figure</span><span class="o">=</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="mi">122</span><span class="p">),</span> <span class="n">colorbar</span><span class="o">=</span><span class="s2">"horizontal"</span><span class="p">)</span>
+<span class="linenos">33</span><span class="n">position</span> <span class="o">=</span> <span class="n">space</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span> <span class="n">x</span><span class="o">+</span><span class="n">displacement</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"position"</span> <span class="p">)</span>
+<span class="linenos">34</span><span class="n">beam</span> <span class="o">=</span> <span class="n">geometryGridView</span><span class="p">(</span> <span class="n">position</span> <span class="p">)</span>
+<span class="linenos">35</span><span class="n">beam</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</pre></div>
+</div>
+</details>
 </div>
 <section id="Linear-Elasticity:-a-deformed-beam">
 <span id="index-0"></span><h1>Linear Elasticity: a deformed beam<a class="headerlink" href="#Linear-Elasticity:-a-deformed-beam" title="Link to this heading"></a></h1>
@@ -610,12 +656,58 @@ This document is part of the dune-fem tutorial
 </div>
 </div>
 </section>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-This document is part of the dune-fem tutorial
-<a href="https://doi.org/10.5281/zenodo.3706994"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.3706994.svg" alt="DOI"></a><div class="line-block">
-<div class="line">Download <em>elasticity</em> as <a class="reference download internal" download="" href="_downloads/1617af62abdf5dd9392e614dcc8d857e/elasticity_nb.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Jupyter</span> <span class="pre">notebook</span> <span class="pre">(.ipynb)</span></code></a> or as <a class="reference download internal" download="" href="_downloads/7305158b2468d1db308a3bb612f25421/elasticity.py"><code class="xref download docutils literal notranslate"><span class="pre">Python</span> <span class="pre">script</span> <span class="pre">(.py)</span></code></a></div>
+<div class="tutorial-materials docutils container">
+<p><strong>Tutorial materials</strong></p>
+This document is part of the dune-fem tutorial.
+  <a href="https://doi.org/10.5281/zenodo.3706994">
+    <img src="https://zenodo.org/badge/DOI/10.5281/zenodo.3706994.svg"
+         alt="DOI">
+  </a><div class="line-block">
+<div class="line">Download <em>elasticity</em> as
+<a class="reference download internal" download="" href="_downloads/1617af62abdf5dd9392e614dcc8d857e/elasticity_nb.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Jupyter</span> <span class="pre">notebook</span> <span class="pre">(.ipynb)</span></code></a>
+or as
+<a class="reference download internal" download="" href="_downloads/7305158b2468d1db308a3bb612f25421/elasticity.py"><code class="xref download docutils literal notranslate"><span class="pre">Python</span> <span class="pre">script</span> <span class="pre">(with</span> <span class="pre">markdown</span> <span class="pre">comments)</span> <span class="pre">(.py)</span></code></a>.</div>
 </div>
+<details class="collapsed-source"><summary style="cursor:pointer;font-size:1.15em;font-weight:700;color:#174a6e;background:#eaf3f8;border:1px solid #9bbccc;border-radius:4px;padding:0.6em 0.8em;">View Python source (code only)</summary>
+<p>Download code only <a class="reference download internal" download="" href="_downloads/3d600fb48585364ba03436e40e8714d6/elasticity_script.py"><code class="xref download docutils literal notranslate"><span class="pre">elasticity_script.py</span></code></a></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span>
+<span class="linenos"> 2</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.plotting</span><span class="w"> </span><span class="kn">import</span> <span class="n">plotPointData</span> <span class="k">as</span> <span class="n">plot</span>
+<span class="linenos"> 3</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.grid</span><span class="w"> </span><span class="kn">import</span> <span class="n">structuredGrid</span> <span class="k">as</span> <span class="n">leafGridView</span>
+<span class="linenos"> 4</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.space</span><span class="w"> </span><span class="kn">import</span> <span class="n">lagrange</span> <span class="k">as</span> <span class="n">solutionSpace</span>
+<span class="linenos"> 5</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.scheme</span><span class="w"> </span><span class="kn">import</span> <span class="n">galerkin</span> <span class="k">as</span> <span class="n">solutionScheme</span>
+<span class="linenos"> 6</span><span class="kn">from</span><span class="w"> </span><span class="nn">ufl</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="linenos"> 7</span><span class="kn">import</span><span class="w"> </span><span class="nn">dune.ufl</span>
+<span class="linenos"> 8</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.view</span><span class="w"> </span><span class="kn">import</span> <span class="n">geometryGridView</span>
+<span class="linenos"> 9</span>
+<span class="linenos">10</span><span class="n">gridView</span> <span class="o">=</span> <span class="n">leafGridView</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mf">0.15</span><span class="p">],</span> <span class="p">[</span><span class="mi">100</span><span class="p">,</span> <span class="mi">15</span><span class="p">])</span>
+<span class="linenos">11</span><span class="n">space</span> <span class="o">=</span> <span class="n">solutionSpace</span><span class="p">(</span><span class="n">gridView</span><span class="p">,</span> <span class="n">dimRange</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">storage</span><span class="o">=</span><span class="s2">"istl"</span><span class="p">)</span>
+<span class="linenos">12</span><span class="n">displacement</span> <span class="o">=</span> <span class="n">space</span><span class="o">.</span><span class="n">interpolate</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">],</span> <span class="n">name</span><span class="o">=</span><span class="s2">"displacement"</span><span class="p">)</span>
+<span class="linenos">13</span><span class="n">x</span> <span class="o">=</span> <span class="n">SpatialCoordinate</span><span class="p">(</span><span class="n">space</span><span class="p">)</span>
+<span class="linenos">14</span><span class="n">dbc</span> <span class="o">=</span> <span class="n">dune</span><span class="o">.</span><span class="n">ufl</span><span class="o">.</span><span class="n">DirichletBC</span><span class="p">(</span><span class="n">space</span><span class="p">,</span> <span class="n">as_vector</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">]),</span> <span class="n">x</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">&lt;</span><span class="mf">1e-10</span><span class="p">)</span>
+<span class="linenos">15</span><span class="n">lamb</span> <span class="o">=</span> <span class="mf">0.1</span>     <span class="c1"># 1st Lamé coefficient (\lambda)</span>
+<span class="linenos">16</span><span class="n">mu</span>   <span class="o">=</span> <span class="mi">1</span>       <span class="c1"># 2nd Lamé coefficient (\mu)</span>
+<span class="linenos">17</span><span class="n">rho</span>  <span class="o">=</span> <span class="mi">1</span><span class="o">/</span><span class="mf">1000.</span> <span class="c1"># material density</span>
+<span class="linenos">18</span><span class="n">g</span>    <span class="o">=</span> <span class="mf">9.8</span>     <span class="c1"># gravitational acceleration</span>
+<span class="linenos">19</span><span class="n">epsilon</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="mf">0.5</span><span class="o">*</span><span class="p">(</span><span class="n">nabla_grad</span><span class="p">(</span><span class="n">u</span><span class="p">)</span> <span class="o">+</span> <span class="n">nabla_grad</span><span class="p">(</span><span class="n">u</span><span class="p">)</span><span class="o">.</span><span class="n">T</span><span class="p">)</span>
+<span class="linenos">20</span><span class="n">sigma</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">u</span><span class="p">:</span> <span class="n">lamb</span><span class="o">*</span><span class="n">nabla_div</span><span class="p">(</span><span class="n">u</span><span class="p">)</span><span class="o">*</span><span class="n">Identity</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="mi">2</span><span class="o">*</span><span class="n">mu</span><span class="o">*</span><span class="n">epsilon</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span class="linenos">21</span><span class="n">forcing</span> <span class="o">=</span> <span class="n">dune</span><span class="o">.</span><span class="n">ufl</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span><span class="o">-</span><span class="n">rho</span><span class="o">*</span><span class="n">g</span><span class="p">],</span> <span class="s2">"forcing"</span><span class="p">)</span>
+<span class="linenos">22</span><span class="n">u</span> <span class="o">=</span> <span class="n">TrialFunction</span><span class="p">(</span><span class="n">space</span><span class="p">)</span>
+<span class="linenos">23</span><span class="n">v</span> <span class="o">=</span> <span class="n">TestFunction</span><span class="p">(</span><span class="n">space</span><span class="p">)</span>
+<span class="linenos">24</span><span class="n">equation</span> <span class="o">=</span> <span class="n">inner</span><span class="p">(</span><span class="n">sigma</span><span class="p">(</span><span class="n">u</span><span class="p">),</span> <span class="n">epsilon</span><span class="p">(</span><span class="n">v</span><span class="p">))</span><span class="o">*</span><span class="n">dx</span> <span class="o">==</span> <span class="n">dot</span><span class="p">(</span><span class="n">forcing</span><span class="p">,</span><span class="n">v</span><span class="p">)</span><span class="o">*</span><span class="n">dx</span>
+<span class="linenos">25</span><span class="n">scheme</span> <span class="o">=</span> <span class="n">solutionScheme</span><span class="p">([</span><span class="n">equation</span><span class="p">,</span> <span class="n">dbc</span><span class="p">],</span> <span class="n">solver</span><span class="o">=</span><span class="s1">'cg'</span><span class="p">,</span>
+<span class="linenos">26</span>            <span class="n">parameters</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"linear.preconditioning.method"</span><span class="p">:</span> <span class="s2">"ilu"</span><span class="p">}</span> <span class="p">)</span>
+<span class="linenos">27</span><span class="n">info</span> <span class="o">=</span> <span class="n">scheme</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">displacement</span><span class="p">)</span>
+<span class="linenos">28</span><span class="n">fig</span> <span class="o">=</span> <span class="n">pyplot</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span><span class="mi">10</span><span class="p">))</span>
+<span class="linenos">29</span><span class="n">displacement</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">gridLines</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">figure</span><span class="o">=</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="mi">121</span><span class="p">),</span> <span class="n">colorbar</span><span class="o">=</span><span class="s2">"horizontal"</span><span class="p">)</span>
+<span class="linenos">30</span><span class="n">s</span> <span class="o">=</span> <span class="n">sigma</span><span class="p">(</span><span class="n">displacement</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="mf">1.</span><span class="o">/</span><span class="mi">3</span><span class="p">)</span><span class="o">*</span><span class="n">tr</span><span class="p">(</span><span class="n">sigma</span><span class="p">(</span><span class="n">displacement</span><span class="p">))</span><span class="o">*</span><span class="n">Identity</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">31</span><span class="n">von_Mises</span> <span class="o">=</span> <span class="n">sqrt</span><span class="p">(</span><span class="mf">3.</span><span class="o">/</span><span class="mi">2</span><span class="o">*</span><span class="n">inner</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">s</span><span class="p">))</span>
+<span class="linenos">32</span><span class="n">plot</span><span class="p">(</span><span class="n">von_Mises</span><span class="p">,</span> <span class="n">gridView</span><span class="o">=</span><span class="n">gridView</span><span class="p">,</span> <span class="n">gridLines</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">figure</span><span class="o">=</span><span class="p">(</span><span class="n">fig</span><span class="p">,</span> <span class="mi">122</span><span class="p">),</span> <span class="n">colorbar</span><span class="o">=</span><span class="s2">"horizontal"</span><span class="p">)</span>
+<span class="linenos">33</span><span class="n">position</span> <span class="o">=</span> <span class="n">space</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span> <span class="n">x</span><span class="o">+</span><span class="n">displacement</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"position"</span> <span class="p">)</span>
+<span class="linenos">34</span><span class="n">beam</span> <span class="o">=</span> <span class="n">geometryGridView</span><span class="p">(</span> <span class="n">position</span> <span class="p">)</span>
+<span class="linenos">35</span><span class="n">beam</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
+</pre></div>
+</div>
+</details>
 </div>
 
 
@@ -630,7 +722,7 @@ This document is part of the dune-fem tutorial
 
   <div role="contentinfo">
     <p>&#169; Copyright 2018-2026, Andreas Dedner and Robert Klöfkorn.
-      <span class="lastupdated">Last updated on Dec 03, 2026.
+      <span class="lastupdated">Last updated on Dec 04, 2026.
       </span></p>
   </div>
 

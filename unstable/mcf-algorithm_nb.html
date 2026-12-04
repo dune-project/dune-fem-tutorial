@@ -6,16 +6,17 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mean Curvature Flow (revisited) &mdash; Tutorial for version 2.11-git</title>
+  <title>Mean Curvature Flow (revisited) &mdash; Tutorial for version ${DUNE_FEMPY_VERSION}</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/nbsphinx-code-cells.css?v=2aa19091" />
+      <link rel="stylesheet" type="text/css" href="_static/custom.css?v=73296829" />
 
   
     <link rel="shortcut icon" href="_static/favicon.ico"/>
       <script src="_static/jquery.js?v=5d32c60e"></script>
       <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
-      <script src="_static/documentation_options.js?v=5929fcd5"></script>
+      <script src="_static/documentation_options.js?v=bbe6ed3a"></script>
       <script src="_static/doctools.js?v=fd6eb6e6"></script>
       <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
       <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -288,7 +289,6 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="gridviews_and_adaptivity.html">Grid views and adaptivity</a><ul>
 <li class="toctree-l2"><a class="reference internal" href="gridviews_and_adaptivity.html#overview-and-some-basic-grid-views-level-and-filtered">Overview and some basic grid views (level and filtered)</a><ul>
-<li class="toctree-l3"><a class="reference internal" href="levelgridview_nb.html"><code class="docutils literal notranslate"><span class="pre">LevelGridView</span></code> examples</a></li>
 <li class="toctree-l3"><a class="reference internal" href="filteredgridview_nb.html">FilteredGridView examples</a></li>
 </ul>
 </li>
@@ -489,12 +489,159 @@
           <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
            <div itemprop="articleBody">
              
-  <div class="admonition note">
-<p class="admonition-title">Note</p>
-This document is part of the dune-fem tutorial
-<a href="https://doi.org/10.5281/zenodo.3706994"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.3706994.svg" alt="DOI"></a><div class="line-block">
-<div class="line">Download <em>mcf-algorithm</em> as <a class="reference download internal" download="" href="_downloads/2d5a949c8b21f778d5ee13e6150bb0f8/mcf-algorithm_nb.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Jupyter</span> <span class="pre">notebook</span> <span class="pre">(_nb.ipynb)</span></code></a> or as <a class="reference download internal" download="" href="_downloads/743bb87d5e3aab20d0081f25c31b31f3/mcf-algorithm.py"><code class="xref download docutils literal notranslate"><span class="pre">Python</span> <span class="pre">script</span> <span class="pre">(.py)</span></code></a></div>
+  <div class="tutorial-materials docutils container">
+<p><strong>Tutorial materials</strong></p>
+This document is part of the dune-fem tutorial.
+  <a href="https://doi.org/10.5281/zenodo.3706994">
+    <img src="https://zenodo.org/badge/DOI/10.5281/zenodo.3706994.svg"
+         alt="DOI">
+  </a><div class="line-block">
+<div class="line">Download <em>mcf-algorithm</em> as
+<a class="reference download internal" download="" href="_downloads/2d5a949c8b21f778d5ee13e6150bb0f8/mcf-algorithm_nb.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Jupyter</span> <span class="pre">notebook</span> <span class="pre">(.ipynb)</span></code></a>
+or as
+<a class="reference download internal" download="" href="_downloads/743bb87d5e3aab20d0081f25c31b31f3/mcf-algorithm.py"><code class="xref download docutils literal notranslate"><span class="pre">Python</span> <span class="pre">script</span> <span class="pre">(with</span> <span class="pre">markdown</span> <span class="pre">comments)</span> <span class="pre">(.py)</span></code></a>.</div>
 </div>
+<details class="collapsed-source"><summary style="cursor:pointer;font-size:1.15em;font-weight:700;color:#174a6e;background:#eaf3f8;border:1px solid #9bbccc;border-radius:4px;padding:0.6em 0.8em;">View Python source (code only)</summary>
+<p>Download code only <a class="reference download internal" download="" href="_downloads/8c2ac4be90fffd7b6a76abb7a335c884/mcf-algorithm_script.py"><code class="xref download docutils literal notranslate"><span class="pre">mcf-algorithm_script.py</span></code></a></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">  1</span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span><span class="o">,</span><span class="w"> </span><span class="nn">io</span>
+<span class="linenos">  2</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+<span class="linenos">  3</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+<span class="linenos">  4</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.ticker</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScalarFormatter</span>
+<span class="linenos">  5</span><span class="kn">from</span><span class="w"> </span><span class="nn">ufl</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="linenos">  6</span><span class="kn">import</span><span class="w"> </span><span class="nn">dune.ufl</span>
+<span class="linenos">  7</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">algorithm</span>
+<span class="linenos">  8</span><span class="kn">import</span><span class="w"> </span><span class="nn">dune.geometry</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">geometry</span>
+<span class="linenos">  9</span><span class="kn">import</span><span class="w"> </span><span class="nn">dune.fem</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fem</span>
+<span class="linenos"> 10</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.view</span><span class="w"> </span><span class="kn">import</span> <span class="n">geometryGridView</span> <span class="k">as</span> <span class="n">geoGridView</span>
+<span class="linenos"> 11</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.space</span><span class="w"> </span><span class="kn">import</span> <span class="n">lagrange</span> <span class="k">as</span> <span class="n">solutionSpace</span>
+<span class="linenos"> 12</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.scheme</span><span class="w"> </span><span class="kn">import</span> <span class="n">galerkin</span> <span class="k">as</span> <span class="n">solutionScheme</span>
+<span class="linenos"> 13</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.alugrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">aluConformGrid</span> <span class="k">as</span> <span class="n">leafGridView</span>
+<span class="linenos"> 14</span>
+<span class="linenos"> 15</span><span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="n">ct</span><span class="p">,</span> <span class="n">ct2</span><span class="p">):</span>
+<span class="linenos"> 16</span>    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="linenos"> 17</span>    <span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">ct</span><span class="p">[</span><span class="mi">0</span><span class="p">][:],</span> <span class="n">ct</span><span class="p">[</span><span class="mi">1</span><span class="p">][:],</span><span class="s1">'*-'</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'hybrid'</span><span class="p">)</span>
+<span class="linenos"> 18</span>    <span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">ct2</span><span class="p">[</span><span class="mi">0</span><span class="p">][:],</span> <span class="n">ct2</span><span class="p">[</span><span class="mi">1</span><span class="p">][:],</span><span class="s1">'*-'</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'python'</span><span class="p">)</span>
+<span class="linenos"> 19</span>    <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="linenos"> 20</span>    <span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="p">[</span><span class="n">ax</span><span class="o">.</span><span class="n">xaxis</span><span class="p">,</span> <span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="p">]:</span>
+<span class="linenos"> 21</span>        <span class="n">axis</span><span class="o">.</span><span class="n">set_major_formatter</span><span class="p">(</span><span class="n">ScalarFormatter</span><span class="p">())</span>
+<span class="linenos"> 22</span>        <span class="n">axis</span><span class="o">.</span><span class="n">set_minor_formatter</span><span class="p">(</span><span class="n">ScalarFormatter</span><span class="p">())</span>
+<span class="linenos"> 23</span>    <span class="n">yticks</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">get_minor_ticks</span><span class="p">()</span>
+<span class="linenos"> 24</span>    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">yticks</span><span class="p">:</span>
+<span class="linenos"> 25</span>        <span class="n">t</span><span class="o">.</span><span class="n">label1</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="linenos"> 26</span>    <span class="n">xticks</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">get_minor_ticks</span><span class="p">()</span>
+<span class="linenos"> 27</span>    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">xticks</span><span class="p">:</span>
+<span class="linenos"> 28</span>        <span class="n">t</span><span class="o">.</span><span class="n">label1</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="linenos"> 29</span>    <span class="n">plt</span><span class="o">.</span><span class="n">yticks</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ct</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ct2</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+<span class="linenos"> 30</span>    <span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">ct</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="linenos"> 31</span>    <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">)</span>
+<span class="linenos"> 32</span>    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Number of Grid Elements (log)'</span><span class="p">,</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="linenos"> 33</span>    <span class="n">plt</span><span class="o">.</span><span class="n">gcf</span><span class="p">()</span><span class="o">.</span><span class="n">subplots_adjust</span><span class="p">(</span><span class="n">bottom</span><span class="o">=</span><span class="mf">0.17</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="mf">0.16</span><span class="p">)</span>
+<span class="linenos"> 34</span>    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Runtime in s (log)'</span><span class="p">,</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="linenos"> 35</span><span class="c1"># polynomial order of surface approximation</span>
+<span class="linenos"> 36</span><span class="n">order</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="linenos"> 37</span><span class="c1"># initial radius</span>
+<span class="linenos"> 38</span><span class="n">R0</span> <span class="o">=</span> <span class="mf">2.</span>
+<span class="linenos"> 39</span><span class="c1"># end time</span>
+<span class="linenos"> 40</span><span class="n">endTime</span> <span class="o">=</span> <span class="mf">0.1</span>
+<span class="linenos"> 41</span><span class="k">def</span><span class="w"> </span><span class="nf">calcRadius</span><span class="p">(</span><span class="n">surface</span><span class="p">):</span>
+<span class="linenos"> 42</span>    <span class="n">R</span><span class="p">,</span><span class="n">vol</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
+<span class="linenos"> 43</span>    <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">surface</span><span class="o">.</span><span class="n">elements</span><span class="p">:</span>
+<span class="linenos"> 44</span>        <span class="n">rule</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">quadratureRule</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="linenos"> 45</span>        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">rule</span><span class="p">:</span>
+<span class="linenos"> 46</span>            <span class="n">geo</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">geometry</span>
+<span class="linenos"> 47</span>            <span class="n">weight</span> <span class="o">=</span> <span class="n">geo</span><span class="o">.</span><span class="n">volume</span> <span class="o">*</span> <span class="n">p</span><span class="o">.</span><span class="n">weight</span>
+<span class="linenos"> 48</span>            <span class="n">R</span>   <span class="o">+=</span> <span class="n">geo</span><span class="o">.</span><span class="n">toGlobal</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">position</span><span class="p">)</span><span class="o">.</span><span class="n">two_norm</span> <span class="o">*</span> <span class="n">weight</span>
+<span class="linenos"> 49</span>            <span class="n">vol</span> <span class="o">+=</span> <span class="n">weight</span>
+<span class="linenos"> 50</span>    <span class="k">return</span> <span class="n">R</span><span class="o">/</span><span class="n">vol</span>
+<span class="linenos"> 51</span><span class="n">code</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="linenos"> 52</span><span class="s2">#include &lt;dune/geometry/quadraturerules.hh&gt;</span>
+<span class="linenos"> 53</span><span class="s2">template&lt; class Surface &gt;</span>
+<span class="linenos"> 54</span><span class="s2">double calcRadius( const Surface &amp;surface ) {</span>
+<span class="linenos"> 55</span><span class="s2">  double R = 0, vol = 0.;</span>
+<span class="linenos"> 56</span><span class="s2">  for( const auto &amp;entity : elements( surface ) ) {</span>
+<span class="linenos"> 57</span><span class="s2">    const auto&amp; rule = Dune::QuadratureRules&lt;double, 2&gt;::rule(entity.type(), 4);</span>
+<span class="linenos"> 58</span><span class="s2">    for ( const auto &amp;p : rule ) {</span>
+<span class="linenos"> 59</span><span class="s2">      const auto geo = entity.geometry();</span>
+<span class="linenos"> 60</span><span class="s2">      const double weight = geo.volume() * p.weight();</span>
+<span class="linenos"> 61</span><span class="s2">      R   += geo.global(p.position()).two_norm() * weight;</span>
+<span class="linenos"> 62</span><span class="s2">      vol += weight;</span>
+<span class="linenos"> 63</span><span class="s2">    }</span>
+<span class="linenos"> 64</span><span class="s2">  }</span>
+<span class="linenos"> 65</span><span class="s2">  return R/vol;</span>
+<span class="linenos"> 66</span><span class="s2">}</span>
+<span class="linenos"> 67</span><span class="s2">"""</span>
+<span class="linenos"> 68</span><span class="n">switchCalcRadius</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">use_cpp</span><span class="p">,</span><span class="n">surface</span><span class="p">:</span> \
+<span class="linenos"> 69</span>             <span class="n">algorithm</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'calcRadius'</span><span class="p">,</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">(</span><span class="n">code</span><span class="p">),</span> <span class="n">surface</span><span class="p">)</span> \
+<span class="linenos"> 70</span>             <span class="k">if</span> <span class="n">use_cpp</span> <span class="k">else</span> <span class="n">calcRadius</span>
+<span class="linenos"> 71</span><span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="n">use_cpp</span><span class="p">,</span> <span class="n">gridView</span><span class="p">):</span>
+<span class="linenos"> 72</span>    <span class="c1"># space on Gamma_0 to describe position of Gamma(t)</span>
+<span class="linenos"> 73</span>    <span class="n">space</span> <span class="o">=</span> <span class="n">solutionSpace</span><span class="p">(</span><span class="n">gridView</span><span class="p">,</span> <span class="n">dimRange</span><span class="o">=</span><span class="n">gridView</span><span class="o">.</span><span class="n">dimWorld</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="n">order</span><span class="p">)</span>
+<span class="linenos"> 74</span>    <span class="n">u</span> <span class="o">=</span> <span class="n">TrialFunction</span><span class="p">(</span><span class="n">space</span><span class="p">)</span>
+<span class="linenos"> 75</span>    <span class="n">v</span> <span class="o">=</span> <span class="n">TestFunction</span><span class="p">(</span><span class="n">space</span><span class="p">)</span>
+<span class="linenos"> 76</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">SpatialCoordinate</span><span class="p">(</span><span class="n">space</span><span class="p">)</span>
+<span class="linenos"> 77</span>    <span class="n">positions</span> <span class="o">=</span> <span class="n">space</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"position"</span><span class="p">)</span>
+<span class="linenos"> 78</span>    <span class="c1"># space for discrete solution on Gamma(t)</span>
+<span class="linenos"> 79</span>    <span class="n">surface</span> <span class="o">=</span> <span class="n">geoGridView</span><span class="p">(</span><span class="n">positions</span><span class="p">)</span>
+<span class="linenos"> 80</span>    <span class="n">space</span> <span class="o">=</span> <span class="n">solutionSpace</span><span class="p">(</span><span class="n">surface</span><span class="p">,</span> <span class="n">dimRange</span><span class="o">=</span><span class="n">surface</span><span class="o">.</span><span class="n">dimWorld</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="n">order</span><span class="p">)</span>
+<span class="linenos"> 81</span>    <span class="n">solution</span>  <span class="o">=</span> <span class="n">space</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"solution"</span><span class="p">)</span>
+<span class="linenos"> 82</span>    <span class="c1"># set up model using theta scheme</span>
+<span class="linenos"> 83</span>    <span class="n">theta</span> <span class="o">=</span> <span class="mf">0.5</span>   <span class="c1"># Crank-Nicolson</span>
+<span class="linenos"> 84</span>    <span class="n">I</span> <span class="o">=</span> <span class="n">Identity</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="linenos"> 85</span>    <span class="n">dt</span> <span class="o">=</span> <span class="n">dune</span><span class="o">.</span><span class="n">ufl</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="s2">"dt"</span><span class="p">)</span>
+<span class="linenos"> 86</span>    <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">inner</span><span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="n">x</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">inner</span><span class="p">(</span><span class="n">theta</span><span class="o">*</span><span class="n">grad</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span class="linenos"> 87</span>        <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">theta</span><span class="p">)</span><span class="o">*</span><span class="n">I</span><span class="p">,</span> <span class="n">grad</span><span class="p">(</span><span class="n">v</span><span class="p">)))</span> <span class="o">*</span> <span class="n">dx</span>
+<span class="linenos"> 88</span>    <span class="n">scheme</span> <span class="o">=</span> <span class="n">solutionScheme</span><span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="n">space</span><span class="p">,</span> <span class="n">solver</span><span class="o">=</span><span class="s2">"cg"</span><span class="p">)</span>
+<span class="linenos"> 89</span>    <span class="n">Rexact</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">R0</span><span class="o">*</span><span class="n">R0</span> <span class="o">-</span> <span class="mf">4.</span><span class="o">*</span><span class="n">t</span><span class="p">)</span>
+<span class="linenos"> 90</span>    <span class="n">radius</span> <span class="o">=</span> <span class="n">switchCalcRadius</span><span class="p">(</span><span class="n">use_cpp</span><span class="p">,</span><span class="n">surface</span><span class="p">)</span>
+<span class="linenos"> 91</span>    <span class="n">dt</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="mf">0.02</span>
+<span class="linenos"> 92</span>    <span class="n">numberOfLoops</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="linenos"> 93</span>    <span class="n">times</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">numberOfLoops</span><span class="p">)</span>
+<span class="linenos"> 94</span>    <span class="n">errors</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">numberOfLoops</span><span class="p">)</span>
+<span class="linenos"> 95</span>    <span class="n">totalIterations</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">numberOfLoops</span><span class="p">,</span> <span class="n">numpy</span><span class="o">.</span><span class="n">dtype</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">uint32</span><span class="p">))</span>
+<span class="linenos"> 96</span>    <span class="n">gridSizes</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">numberOfLoops</span><span class="p">,</span> <span class="n">numpy</span><span class="o">.</span><span class="n">dtype</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">uint32</span><span class="p">))</span>
+<span class="linenos"> 97</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">numberOfLoops</span><span class="p">):</span>
+<span class="linenos"> 98</span>        <span class="n">positions</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="p">(</span><span class="n">R0</span><span class="o">/</span><span class="n">sqrt</span><span class="p">(</span><span class="n">dot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">x</span><span class="p">))))</span>
+<span class="linenos"> 99</span>        <span class="n">solution</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="linenos">100</span>        <span class="n">t</span> <span class="o">=</span> <span class="mf">0.</span>
+<span class="linenos">101</span>        <span class="n">error</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">radius</span><span class="p">(</span><span class="n">surface</span><span class="p">)</span><span class="o">-</span><span class="n">Rexact</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+<span class="linenos">102</span>        <span class="n">iterations</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">103</span>        <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="linenos">104</span>        <span class="k">while</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">endTime</span><span class="p">:</span>
+<span class="linenos">105</span>            <span class="n">info</span> <span class="o">=</span> <span class="n">scheme</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">solution</span><span class="p">)</span>
+<span class="linenos">106</span>            <span class="c1"># move the surface</span>
+<span class="linenos">107</span>            <span class="n">positions</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">solution</span><span class="p">)</span>
+<span class="linenos">108</span>            <span class="c1"># store some information about the solution process</span>
+<span class="linenos">109</span>            <span class="n">iterations</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span> <span class="n">info</span><span class="p">[</span><span class="s2">"linear_iterations"</span><span class="p">]</span> <span class="p">)</span>
+<span class="linenos">110</span>            <span class="n">t</span>          <span class="o">+=</span> <span class="n">scheme</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">dt</span>
+<span class="linenos">111</span>            <span class="n">error</span>       <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">error</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">radius</span><span class="p">(</span><span class="n">surface</span><span class="p">)</span><span class="o">-</span><span class="n">Rexact</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<span class="linenos">112</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">"time used:"</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span>
+<span class="linenos">113</span>        <span class="n">times</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+<span class="linenos">114</span>        <span class="n">errors</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">error</span>
+<span class="linenos">115</span>        <span class="n">totalIterations</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">iterations</span>
+<span class="linenos">116</span>        <span class="n">gridSizes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">gridView</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">117</span>        <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">numberOfLoops</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+<span class="linenos">118</span>            <span class="n">gridView</span><span class="o">.</span><span class="n">hierarchicalGrid</span><span class="o">.</span><span class="n">globalRefine</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">119</span>            <span class="n">dt</span><span class="o">.</span><span class="n">value</span> <span class="o">/=</span> <span class="mi">2</span>
+<span class="linenos">120</span>    <span class="n">eocs</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">errors</span><span class="p">[</span><span class="mi">0</span><span class="p">:][:</span><span class="n">numberOfLoops</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">errors</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">/</span> <span class="n">numpy</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="linenos">121</span>    <span class="k">try</span><span class="p">:</span>
+<span class="linenos">122</span>        <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="linenos">123</span>        <span class="n">keys</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'size'</span><span class="p">:</span> <span class="n">gridSizes</span><span class="p">,</span> <span class="s1">'error'</span><span class="p">:</span> <span class="n">errors</span><span class="p">,</span> <span class="s2">"eoc"</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">eocs</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s1">'iterations'</span><span class="p">:</span> <span class="n">totalIterations</span><span class="p">}</span>
+<span class="linenos">124</span>        <span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="n">numberOfLoops</span><span class="p">),</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'size'</span><span class="p">,</span> <span class="s1">'error'</span><span class="p">,</span> <span class="s1">'eoc'</span><span class="p">,</span> <span class="s1">'iterations'</span><span class="p">])</span>
+<span class="linenos">125</span>        <span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+<span class="linenos">126</span>    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+<span class="linenos">127</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">"pandas module not found so not showing table - ignored"</span><span class="p">)</span>
+<span class="linenos">128</span>        <span class="k">pass</span>
+<span class="linenos">129</span>    <span class="k">return</span> <span class="n">gridSizes</span><span class="p">,</span> <span class="n">times</span>
+<span class="linenos">130</span><span class="c1"># set up reference domain Gamma_0</span>
+<span class="linenos">131</span><span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">132</span><span class="n">gridView</span> <span class="o">=</span> <span class="n">leafGridView</span><span class="p">(</span><span class="s2">"sphere.dgf"</span><span class="p">,</span> <span class="n">dimgrid</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">dimworld</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="linenos">133</span><span class="n">results</span> <span class="o">+=</span> <span class="p">[</span><span class="n">calculate</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">gridView</span><span class="p">)]</span>
+<span class="linenos">134</span><span class="n">gridView</span> <span class="o">=</span> <span class="n">leafGridView</span><span class="p">(</span><span class="s2">"sphere.dgf"</span><span class="p">,</span> <span class="n">dimgrid</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">dimworld</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="linenos">135</span><span class="n">results</span> <span class="o">+=</span> <span class="p">[</span><span class="n">calculate</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">gridView</span><span class="p">)]</span>
+<span class="linenos">136</span><span class="n">plot</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">results</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+</details>
 </div>
 <section id="Mean-Curvature-Flow-(revisited)">
 <h1>Mean Curvature Flow (revisited)<a class="headerlink" href="#Mean-Curvature-Flow-(revisited)" title="Link to this heading"></a></h1>
@@ -697,16 +844,16 @@ This document is part of the dune-fem tutorial
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-time used: 0.1027226448059082
-time used: 0.566312313079834
-time used: 2.4184224605560303
+time used: 0.1260068416595459
+time used: 0.6751968860626221
+time used: 2.905010223388672
    size     error       eoc  iterations
 0   318  0.001060       NaN          76
 1   766  0.000605  1.619153         208
 2  1745  0.000275  2.275142         420
-time used: 0.17357277870178223
-time used: 0.9526886940002441
-time used: 4.081619739532471
+time used: 0.21396660804748535
+time used: 1.1834990978240967
+time used: 4.971324443817139
    size     error       eoc  iterations
 0   318  0.001060       NaN          76
 1   766  0.000605  1.619153         208
@@ -730,12 +877,159 @@ time used: 4.081619739532471
 </div>
 </div>
 </section>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-This document is part of the dune-fem tutorial
-<a href="https://doi.org/10.5281/zenodo.3706994"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.3706994.svg" alt="DOI"></a><div class="line-block">
-<div class="line">Download <em>mcf-algorithm</em> as <a class="reference download internal" download="" href="_downloads/2d5a949c8b21f778d5ee13e6150bb0f8/mcf-algorithm_nb.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Jupyter</span> <span class="pre">notebook</span> <span class="pre">(.ipynb)</span></code></a> or as <a class="reference download internal" download="" href="_downloads/743bb87d5e3aab20d0081f25c31b31f3/mcf-algorithm.py"><code class="xref download docutils literal notranslate"><span class="pre">Python</span> <span class="pre">script</span> <span class="pre">(.py)</span></code></a></div>
+<div class="tutorial-materials docutils container">
+<p><strong>Tutorial materials</strong></p>
+This document is part of the dune-fem tutorial.
+  <a href="https://doi.org/10.5281/zenodo.3706994">
+    <img src="https://zenodo.org/badge/DOI/10.5281/zenodo.3706994.svg"
+         alt="DOI">
+  </a><div class="line-block">
+<div class="line">Download <em>mcf-algorithm</em> as
+<a class="reference download internal" download="" href="_downloads/2d5a949c8b21f778d5ee13e6150bb0f8/mcf-algorithm_nb.ipynb"><code class="xref download docutils literal notranslate"><span class="pre">Jupyter</span> <span class="pre">notebook</span> <span class="pre">(.ipynb)</span></code></a>
+or as
+<a class="reference download internal" download="" href="_downloads/743bb87d5e3aab20d0081f25c31b31f3/mcf-algorithm.py"><code class="xref download docutils literal notranslate"><span class="pre">Python</span> <span class="pre">script</span> <span class="pre">(with</span> <span class="pre">markdown</span> <span class="pre">comments)</span> <span class="pre">(.py)</span></code></a>.</div>
 </div>
+<details class="collapsed-source"><summary style="cursor:pointer;font-size:1.15em;font-weight:700;color:#174a6e;background:#eaf3f8;border:1px solid #9bbccc;border-radius:4px;padding:0.6em 0.8em;">View Python source (code only)</summary>
+<p>Download code only <a class="reference download internal" download="" href="_downloads/8c2ac4be90fffd7b6a76abb7a335c884/mcf-algorithm_script.py"><code class="xref download docutils literal notranslate"><span class="pre">mcf-algorithm_script.py</span></code></a></p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">  1</span><span class="kn">import</span><span class="w"> </span><span class="nn">time</span><span class="o">,</span><span class="w"> </span><span class="nn">io</span>
+<span class="linenos">  2</span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span>
+<span class="linenos">  3</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">pyplot</span> <span class="k">as</span> <span class="n">plt</span>
+<span class="linenos">  4</span><span class="kn">from</span><span class="w"> </span><span class="nn">matplotlib.ticker</span><span class="w"> </span><span class="kn">import</span> <span class="n">ScalarFormatter</span>
+<span class="linenos">  5</span><span class="kn">from</span><span class="w"> </span><span class="nn">ufl</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+<span class="linenos">  6</span><span class="kn">import</span><span class="w"> </span><span class="nn">dune.ufl</span>
+<span class="linenos">  7</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.generator</span><span class="w"> </span><span class="kn">import</span> <span class="n">algorithm</span>
+<span class="linenos">  8</span><span class="kn">import</span><span class="w"> </span><span class="nn">dune.geometry</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">geometry</span>
+<span class="linenos">  9</span><span class="kn">import</span><span class="w"> </span><span class="nn">dune.fem</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">fem</span>
+<span class="linenos"> 10</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.view</span><span class="w"> </span><span class="kn">import</span> <span class="n">geometryGridView</span> <span class="k">as</span> <span class="n">geoGridView</span>
+<span class="linenos"> 11</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.space</span><span class="w"> </span><span class="kn">import</span> <span class="n">lagrange</span> <span class="k">as</span> <span class="n">solutionSpace</span>
+<span class="linenos"> 12</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.fem.scheme</span><span class="w"> </span><span class="kn">import</span> <span class="n">galerkin</span> <span class="k">as</span> <span class="n">solutionScheme</span>
+<span class="linenos"> 13</span><span class="kn">from</span><span class="w"> </span><span class="nn">dune.alugrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">aluConformGrid</span> <span class="k">as</span> <span class="n">leafGridView</span>
+<span class="linenos"> 14</span>
+<span class="linenos"> 15</span><span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="n">ct</span><span class="p">,</span> <span class="n">ct2</span><span class="p">):</span>
+<span class="linenos"> 16</span>    <span class="n">fig</span><span class="p">,</span> <span class="n">ax</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">()</span>
+<span class="linenos"> 17</span>    <span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">ct</span><span class="p">[</span><span class="mi">0</span><span class="p">][:],</span> <span class="n">ct</span><span class="p">[</span><span class="mi">1</span><span class="p">][:],</span><span class="s1">'*-'</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'hybrid'</span><span class="p">)</span>
+<span class="linenos"> 18</span>    <span class="n">plt</span><span class="o">.</span><span class="n">loglog</span><span class="p">(</span><span class="n">ct2</span><span class="p">[</span><span class="mi">0</span><span class="p">][:],</span> <span class="n">ct2</span><span class="p">[</span><span class="mi">1</span><span class="p">][:],</span><span class="s1">'*-'</span><span class="p">,</span> <span class="n">markersize</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'python'</span><span class="p">)</span>
+<span class="linenos"> 19</span>    <span class="n">plt</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">)</span>
+<span class="linenos"> 20</span>    <span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="p">[</span><span class="n">ax</span><span class="o">.</span><span class="n">xaxis</span><span class="p">,</span> <span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="p">]:</span>
+<span class="linenos"> 21</span>        <span class="n">axis</span><span class="o">.</span><span class="n">set_major_formatter</span><span class="p">(</span><span class="n">ScalarFormatter</span><span class="p">())</span>
+<span class="linenos"> 22</span>        <span class="n">axis</span><span class="o">.</span><span class="n">set_minor_formatter</span><span class="p">(</span><span class="n">ScalarFormatter</span><span class="p">())</span>
+<span class="linenos"> 23</span>    <span class="n">yticks</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">yaxis</span><span class="o">.</span><span class="n">get_minor_ticks</span><span class="p">()</span>
+<span class="linenos"> 24</span>    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">yticks</span><span class="p">:</span>
+<span class="linenos"> 25</span>        <span class="n">t</span><span class="o">.</span><span class="n">label1</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="linenos"> 26</span>    <span class="n">xticks</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">xaxis</span><span class="o">.</span><span class="n">get_minor_ticks</span><span class="p">()</span>
+<span class="linenos"> 27</span>    <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="n">xticks</span><span class="p">:</span>
+<span class="linenos"> 28</span>        <span class="n">t</span><span class="o">.</span><span class="n">label1</span><span class="o">.</span><span class="n">set_visible</span><span class="p">(</span><span class="kc">False</span><span class="p">)</span>
+<span class="linenos"> 29</span>    <span class="n">plt</span><span class="o">.</span><span class="n">yticks</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">ct</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="n">ct2</span><span class="p">[</span><span class="mi">1</span><span class="p">]))</span>
+<span class="linenos"> 30</span>    <span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">ct</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="linenos"> 31</span>    <span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">loc</span><span class="o">=</span><span class="s2">"upper left"</span><span class="p">)</span>
+<span class="linenos"> 32</span>    <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s1">'Number of Grid Elements (log)'</span><span class="p">,</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="linenos"> 33</span>    <span class="n">plt</span><span class="o">.</span><span class="n">gcf</span><span class="p">()</span><span class="o">.</span><span class="n">subplots_adjust</span><span class="p">(</span><span class="n">bottom</span><span class="o">=</span><span class="mf">0.17</span><span class="p">,</span> <span class="n">left</span><span class="o">=</span><span class="mf">0.16</span><span class="p">)</span>
+<span class="linenos"> 34</span>    <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s1">'Runtime in s (log)'</span><span class="p">,</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">20</span><span class="p">)</span>
+<span class="linenos"> 35</span><span class="c1"># polynomial order of surface approximation</span>
+<span class="linenos"> 36</span><span class="n">order</span> <span class="o">=</span> <span class="mi">2</span>
+<span class="linenos"> 37</span><span class="c1"># initial radius</span>
+<span class="linenos"> 38</span><span class="n">R0</span> <span class="o">=</span> <span class="mf">2.</span>
+<span class="linenos"> 39</span><span class="c1"># end time</span>
+<span class="linenos"> 40</span><span class="n">endTime</span> <span class="o">=</span> <span class="mf">0.1</span>
+<span class="linenos"> 41</span><span class="k">def</span><span class="w"> </span><span class="nf">calcRadius</span><span class="p">(</span><span class="n">surface</span><span class="p">):</span>
+<span class="linenos"> 42</span>    <span class="n">R</span><span class="p">,</span><span class="n">vol</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span>
+<span class="linenos"> 43</span>    <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">surface</span><span class="o">.</span><span class="n">elements</span><span class="p">:</span>
+<span class="linenos"> 44</span>        <span class="n">rule</span> <span class="o">=</span> <span class="n">geometry</span><span class="o">.</span><span class="n">quadratureRule</span><span class="p">(</span><span class="n">e</span><span class="o">.</span><span class="n">type</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
+<span class="linenos"> 45</span>        <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">rule</span><span class="p">:</span>
+<span class="linenos"> 46</span>            <span class="n">geo</span> <span class="o">=</span> <span class="n">e</span><span class="o">.</span><span class="n">geometry</span>
+<span class="linenos"> 47</span>            <span class="n">weight</span> <span class="o">=</span> <span class="n">geo</span><span class="o">.</span><span class="n">volume</span> <span class="o">*</span> <span class="n">p</span><span class="o">.</span><span class="n">weight</span>
+<span class="linenos"> 48</span>            <span class="n">R</span>   <span class="o">+=</span> <span class="n">geo</span><span class="o">.</span><span class="n">toGlobal</span><span class="p">(</span><span class="n">p</span><span class="o">.</span><span class="n">position</span><span class="p">)</span><span class="o">.</span><span class="n">two_norm</span> <span class="o">*</span> <span class="n">weight</span>
+<span class="linenos"> 49</span>            <span class="n">vol</span> <span class="o">+=</span> <span class="n">weight</span>
+<span class="linenos"> 50</span>    <span class="k">return</span> <span class="n">R</span><span class="o">/</span><span class="n">vol</span>
+<span class="linenos"> 51</span><span class="n">code</span> <span class="o">=</span> <span class="s2">"""</span>
+<span class="linenos"> 52</span><span class="s2">#include &lt;dune/geometry/quadraturerules.hh&gt;</span>
+<span class="linenos"> 53</span><span class="s2">template&lt; class Surface &gt;</span>
+<span class="linenos"> 54</span><span class="s2">double calcRadius( const Surface &amp;surface ) {</span>
+<span class="linenos"> 55</span><span class="s2">  double R = 0, vol = 0.;</span>
+<span class="linenos"> 56</span><span class="s2">  for( const auto &amp;entity : elements( surface ) ) {</span>
+<span class="linenos"> 57</span><span class="s2">    const auto&amp; rule = Dune::QuadratureRules&lt;double, 2&gt;::rule(entity.type(), 4);</span>
+<span class="linenos"> 58</span><span class="s2">    for ( const auto &amp;p : rule ) {</span>
+<span class="linenos"> 59</span><span class="s2">      const auto geo = entity.geometry();</span>
+<span class="linenos"> 60</span><span class="s2">      const double weight = geo.volume() * p.weight();</span>
+<span class="linenos"> 61</span><span class="s2">      R   += geo.global(p.position()).two_norm() * weight;</span>
+<span class="linenos"> 62</span><span class="s2">      vol += weight;</span>
+<span class="linenos"> 63</span><span class="s2">    }</span>
+<span class="linenos"> 64</span><span class="s2">  }</span>
+<span class="linenos"> 65</span><span class="s2">  return R/vol;</span>
+<span class="linenos"> 66</span><span class="s2">}</span>
+<span class="linenos"> 67</span><span class="s2">"""</span>
+<span class="linenos"> 68</span><span class="n">switchCalcRadius</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">use_cpp</span><span class="p">,</span><span class="n">surface</span><span class="p">:</span> \
+<span class="linenos"> 69</span>             <span class="n">algorithm</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'calcRadius'</span><span class="p">,</span> <span class="n">io</span><span class="o">.</span><span class="n">StringIO</span><span class="p">(</span><span class="n">code</span><span class="p">),</span> <span class="n">surface</span><span class="p">)</span> \
+<span class="linenos"> 70</span>             <span class="k">if</span> <span class="n">use_cpp</span> <span class="k">else</span> <span class="n">calcRadius</span>
+<span class="linenos"> 71</span><span class="k">def</span><span class="w"> </span><span class="nf">calculate</span><span class="p">(</span><span class="n">use_cpp</span><span class="p">,</span> <span class="n">gridView</span><span class="p">):</span>
+<span class="linenos"> 72</span>    <span class="c1"># space on Gamma_0 to describe position of Gamma(t)</span>
+<span class="linenos"> 73</span>    <span class="n">space</span> <span class="o">=</span> <span class="n">solutionSpace</span><span class="p">(</span><span class="n">gridView</span><span class="p">,</span> <span class="n">dimRange</span><span class="o">=</span><span class="n">gridView</span><span class="o">.</span><span class="n">dimWorld</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="n">order</span><span class="p">)</span>
+<span class="linenos"> 74</span>    <span class="n">u</span> <span class="o">=</span> <span class="n">TrialFunction</span><span class="p">(</span><span class="n">space</span><span class="p">)</span>
+<span class="linenos"> 75</span>    <span class="n">v</span> <span class="o">=</span> <span class="n">TestFunction</span><span class="p">(</span><span class="n">space</span><span class="p">)</span>
+<span class="linenos"> 76</span>    <span class="n">x</span> <span class="o">=</span> <span class="n">SpatialCoordinate</span><span class="p">(</span><span class="n">space</span><span class="p">)</span>
+<span class="linenos"> 77</span>    <span class="n">positions</span> <span class="o">=</span> <span class="n">space</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"position"</span><span class="p">)</span>
+<span class="linenos"> 78</span>    <span class="c1"># space for discrete solution on Gamma(t)</span>
+<span class="linenos"> 79</span>    <span class="n">surface</span> <span class="o">=</span> <span class="n">geoGridView</span><span class="p">(</span><span class="n">positions</span><span class="p">)</span>
+<span class="linenos"> 80</span>    <span class="n">space</span> <span class="o">=</span> <span class="n">solutionSpace</span><span class="p">(</span><span class="n">surface</span><span class="p">,</span> <span class="n">dimRange</span><span class="o">=</span><span class="n">surface</span><span class="o">.</span><span class="n">dimWorld</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="n">order</span><span class="p">)</span>
+<span class="linenos"> 81</span>    <span class="n">solution</span>  <span class="o">=</span> <span class="n">space</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"solution"</span><span class="p">)</span>
+<span class="linenos"> 82</span>    <span class="c1"># set up model using theta scheme</span>
+<span class="linenos"> 83</span>    <span class="n">theta</span> <span class="o">=</span> <span class="mf">0.5</span>   <span class="c1"># Crank-Nicolson</span>
+<span class="linenos"> 84</span>    <span class="n">I</span> <span class="o">=</span> <span class="n">Identity</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="linenos"> 85</span>    <span class="n">dt</span> <span class="o">=</span> <span class="n">dune</span><span class="o">.</span><span class="n">ufl</span><span class="o">.</span><span class="n">Constant</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="s2">"dt"</span><span class="p">)</span>
+<span class="linenos"> 86</span>    <span class="n">a</span> <span class="o">=</span> <span class="p">(</span><span class="n">inner</span><span class="p">(</span><span class="n">u</span> <span class="o">-</span> <span class="n">x</span><span class="p">,</span> <span class="n">v</span><span class="p">)</span> <span class="o">+</span> <span class="n">dt</span> <span class="o">*</span> <span class="n">inner</span><span class="p">(</span><span class="n">theta</span><span class="o">*</span><span class="n">grad</span><span class="p">(</span><span class="n">u</span><span class="p">)</span>
+<span class="linenos"> 87</span>        <span class="o">+</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">theta</span><span class="p">)</span><span class="o">*</span><span class="n">I</span><span class="p">,</span> <span class="n">grad</span><span class="p">(</span><span class="n">v</span><span class="p">)))</span> <span class="o">*</span> <span class="n">dx</span>
+<span class="linenos"> 88</span>    <span class="n">scheme</span> <span class="o">=</span> <span class="n">solutionScheme</span><span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="n">space</span><span class="p">,</span> <span class="n">solver</span><span class="o">=</span><span class="s2">"cg"</span><span class="p">)</span>
+<span class="linenos"> 89</span>    <span class="n">Rexact</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">t</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">R0</span><span class="o">*</span><span class="n">R0</span> <span class="o">-</span> <span class="mf">4.</span><span class="o">*</span><span class="n">t</span><span class="p">)</span>
+<span class="linenos"> 90</span>    <span class="n">radius</span> <span class="o">=</span> <span class="n">switchCalcRadius</span><span class="p">(</span><span class="n">use_cpp</span><span class="p">,</span><span class="n">surface</span><span class="p">)</span>
+<span class="linenos"> 91</span>    <span class="n">dt</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="mf">0.02</span>
+<span class="linenos"> 92</span>    <span class="n">numberOfLoops</span> <span class="o">=</span> <span class="mi">3</span>
+<span class="linenos"> 93</span>    <span class="n">times</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">numberOfLoops</span><span class="p">)</span>
+<span class="linenos"> 94</span>    <span class="n">errors</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">numberOfLoops</span><span class="p">)</span>
+<span class="linenos"> 95</span>    <span class="n">totalIterations</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">numberOfLoops</span><span class="p">,</span> <span class="n">numpy</span><span class="o">.</span><span class="n">dtype</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">uint32</span><span class="p">))</span>
+<span class="linenos"> 96</span>    <span class="n">gridSizes</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">numberOfLoops</span><span class="p">,</span> <span class="n">numpy</span><span class="o">.</span><span class="n">dtype</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">uint32</span><span class="p">))</span>
+<span class="linenos"> 97</span>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">numberOfLoops</span><span class="p">):</span>
+<span class="linenos"> 98</span>        <span class="n">positions</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="p">(</span><span class="n">R0</span><span class="o">/</span><span class="n">sqrt</span><span class="p">(</span><span class="n">dot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="n">x</span><span class="p">))))</span>
+<span class="linenos"> 99</span>        <span class="n">solution</span><span class="o">.</span><span class="n">interpolate</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="linenos">100</span>        <span class="n">t</span> <span class="o">=</span> <span class="mf">0.</span>
+<span class="linenos">101</span>        <span class="n">error</span> <span class="o">=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">radius</span><span class="p">(</span><span class="n">surface</span><span class="p">)</span><span class="o">-</span><span class="n">Rexact</span><span class="p">(</span><span class="n">t</span><span class="p">))</span>
+<span class="linenos">102</span>        <span class="n">iterations</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="linenos">103</span>        <span class="n">start</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+<span class="linenos">104</span>        <span class="k">while</span> <span class="n">t</span> <span class="o">&lt;</span> <span class="n">endTime</span><span class="p">:</span>
+<span class="linenos">105</span>            <span class="n">info</span> <span class="o">=</span> <span class="n">scheme</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">solution</span><span class="p">)</span>
+<span class="linenos">106</span>            <span class="c1"># move the surface</span>
+<span class="linenos">107</span>            <span class="n">positions</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="n">solution</span><span class="p">)</span>
+<span class="linenos">108</span>            <span class="c1"># store some information about the solution process</span>
+<span class="linenos">109</span>            <span class="n">iterations</span> <span class="o">+=</span> <span class="nb">int</span><span class="p">(</span> <span class="n">info</span><span class="p">[</span><span class="s2">"linear_iterations"</span><span class="p">]</span> <span class="p">)</span>
+<span class="linenos">110</span>            <span class="n">t</span>          <span class="o">+=</span> <span class="n">scheme</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">dt</span>
+<span class="linenos">111</span>            <span class="n">error</span>       <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">error</span><span class="p">,</span> <span class="nb">abs</span><span class="p">(</span><span class="n">radius</span><span class="p">(</span><span class="n">surface</span><span class="p">)</span><span class="o">-</span><span class="n">Rexact</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>
+<span class="linenos">112</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">"time used:"</span><span class="p">,</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span><span class="p">)</span>
+<span class="linenos">113</span>        <span class="n">times</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
+<span class="linenos">114</span>        <span class="n">errors</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">error</span>
+<span class="linenos">115</span>        <span class="n">totalIterations</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">iterations</span>
+<span class="linenos">116</span>        <span class="n">gridSizes</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">=</span> <span class="n">gridView</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+<span class="linenos">117</span>        <span class="k">if</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">numberOfLoops</span> <span class="o">-</span> <span class="mi">1</span><span class="p">:</span>
+<span class="linenos">118</span>            <span class="n">gridView</span><span class="o">.</span><span class="n">hierarchicalGrid</span><span class="o">.</span><span class="n">globalRefine</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+<span class="linenos">119</span>            <span class="n">dt</span><span class="o">.</span><span class="n">value</span> <span class="o">/=</span> <span class="mi">2</span>
+<span class="linenos">120</span>    <span class="n">eocs</span> <span class="o">=</span> <span class="n">numpy</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">errors</span><span class="p">[</span><span class="mi">0</span><span class="p">:][:</span><span class="n">numberOfLoops</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">errors</span><span class="p">[</span><span class="mi">1</span><span class="p">:])</span> <span class="o">/</span> <span class="n">numpy</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">numpy</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>
+<span class="linenos">121</span>    <span class="k">try</span><span class="p">:</span>
+<span class="linenos">122</span>        <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="linenos">123</span>        <span class="n">keys</span> <span class="o">=</span> <span class="p">{</span><span class="s1">'size'</span><span class="p">:</span> <span class="n">gridSizes</span><span class="p">,</span> <span class="s1">'error'</span><span class="p">:</span> <span class="n">errors</span><span class="p">,</span> <span class="s2">"eoc"</span><span class="p">:</span> <span class="n">numpy</span><span class="o">.</span><span class="n">insert</span><span class="p">(</span><span class="n">eocs</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span> <span class="s1">'iterations'</span><span class="p">:</span> <span class="n">totalIterations</span><span class="p">}</span>
+<span class="linenos">124</span>        <span class="n">table</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">keys</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="nb">range</span><span class="p">(</span><span class="n">numberOfLoops</span><span class="p">),</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s1">'size'</span><span class="p">,</span> <span class="s1">'error'</span><span class="p">,</span> <span class="s1">'eoc'</span><span class="p">,</span> <span class="s1">'iterations'</span><span class="p">])</span>
+<span class="linenos">125</span>        <span class="nb">print</span><span class="p">(</span><span class="n">table</span><span class="p">)</span>
+<span class="linenos">126</span>    <span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+<span class="linenos">127</span>        <span class="nb">print</span><span class="p">(</span><span class="s2">"pandas module not found so not showing table - ignored"</span><span class="p">)</span>
+<span class="linenos">128</span>        <span class="k">pass</span>
+<span class="linenos">129</span>    <span class="k">return</span> <span class="n">gridSizes</span><span class="p">,</span> <span class="n">times</span>
+<span class="linenos">130</span><span class="c1"># set up reference domain Gamma_0</span>
+<span class="linenos">131</span><span class="n">results</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="linenos">132</span><span class="n">gridView</span> <span class="o">=</span> <span class="n">leafGridView</span><span class="p">(</span><span class="s2">"sphere.dgf"</span><span class="p">,</span> <span class="n">dimgrid</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">dimworld</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="linenos">133</span><span class="n">results</span> <span class="o">+=</span> <span class="p">[</span><span class="n">calculate</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">gridView</span><span class="p">)]</span>
+<span class="linenos">134</span><span class="n">gridView</span> <span class="o">=</span> <span class="n">leafGridView</span><span class="p">(</span><span class="s2">"sphere.dgf"</span><span class="p">,</span> <span class="n">dimgrid</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">dimworld</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>
+<span class="linenos">135</span><span class="n">results</span> <span class="o">+=</span> <span class="p">[</span><span class="n">calculate</span><span class="p">(</span><span class="kc">False</span><span class="p">,</span> <span class="n">gridView</span><span class="p">)]</span>
+<span class="linenos">136</span><span class="n">plot</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="n">results</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>
+</pre></div>
+</div>
+</details>
 </div>
 
 
@@ -750,7 +1044,7 @@ This document is part of the dune-fem tutorial
 
   <div role="contentinfo">
     <p>&#169; Copyright 2018-2026, Andreas Dedner and Robert Klöfkorn.
-      <span class="lastupdated">Last updated on Dec 03, 2026.
+      <span class="lastupdated">Last updated on Dec 04, 2026.
       </span></p>
   </div>
 
