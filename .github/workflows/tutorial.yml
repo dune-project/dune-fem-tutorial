@@ -71,6 +71,8 @@ jobs:
         run: echo "BRANCH=${{ github.event.inputs.version }}" >> $GITHUB_ENV
 
       - name: Sphinx build
+        env:
+          DOC_VERSION: ${{ github.event.inputs.version }}
         run: |
           echo "Building documentation for $BRANCH"
 
@@ -96,6 +98,35 @@ jobs:
           # create versions.rst
           bash createversions.sh < uniqsorted.txt
           mv versions.rst ${{ github.event.repository.name }}/doc
+
+          # set the version/release string in the conf.py.in -> conf.py
+          python - <<'PY'
+          import os
+          from pathlib import Path
+
+          branch = os.environ["BRANCH"]
+          doc_dir = Path("${{ github.event.repository.name }}") / "doc"
+
+          if branch == "unstable":
+              version = release = "unstable"
+          else:
+              release = branch.removeprefix("v")
+              parts = release.split(".")
+              if len(parts) < 2 or not all(part.isdigit() for part in parts):
+                  raise ValueError(f"Unexpected version branch/tag: {branch!r}")
+              version = ".".join(parts[:2])
+
+          template_path = doc_dir / "conf.py.in"
+          config_path = doc_dir / "conf.py"
+          template = template_path.read_text()
+
+          config = (
+              template
+              .replace('"${DUNE_FEM_TUTORIAL_VERSION}"', repr(version))
+              .replace("release = ''", f"release = {release!r}")
+          )
+          config_path.write_text(config)
+          PY
 
           # build docu
           sphinx-build ${{ github.event.repository.name }}/doc versions/$BRANCH
