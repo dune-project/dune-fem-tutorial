@@ -94,6 +94,7 @@ jobs:
 
           # get latest version tag
           LATEST=`head -1 uniqsorted.txt`
+          echo "LATEST=$LATEST"
 
           # get tutorial source to build web page
           git clone -b $TUTORIAL/$BRANCH https://github.com/${{ github.repository }}
@@ -130,6 +131,8 @@ jobs:
           )
           config_path.write_text(config)
           PY
+
+          grep "version" ${{ github.event.repository.name }}/doc/conf.py
 
           # build docu
           sphinx-build ${{ github.event.repository.name }}/doc versions/$BRANCH
