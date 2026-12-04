@@ -6,10 +6,11 @@ on:
       - main
     inputs: 
       version:
-        # note: this should be either 'latest' or a tag of the dune-fem tutorial version
-        #       vN where 'N' is a legal python package version e.g. N=2.11.0.3
+        # Use 'latest' to build the newest versioned tutorial branch,
+        # 'unstable' to build the unversioned tutorial branch, or 'vN'
+        # for a specific version tag (e.g. v2.11.0.3).
         type: string
-        description: 'tutorial version tag e.g. (latest | v2.11.0.3) [latest]'
+        description: 'Tutorial to build: latest (newest versioned branch), unstable, or a specific version tag (e.g. v2.11.0.3) [latest]'
         required: true
         default: 'latest'
       keepfiles:
@@ -39,8 +40,6 @@ jobs:
         run: echo ${{ github.event.inputs.distinct_id }}
       # check documentation from version branch
       - uses: actions/checkout@v4
-      #  with:
-      #    ref: ${{ github.event.inputs.version }}
       - uses: actions/setup-python@v5
         with:
           python-version: 3.14
@@ -49,7 +48,7 @@ jobs:
         run: |
           sudo apt-get update -o Acquire::Retries=3
           sudo apt-get install python3-numpy python3-matplotlib python3-scipy python3-ufl pandoc
-          pip install sphinx sphinxcontrib-bibtex sphinx-versioning sphinxcontrib-packages nbsphinx sphinx_rtd_theme myst_parser numpy>=1.20 scipy nbconvert ipython jupyter jupytext pandas matplotlib pandoc pyqt5 sphinx-autobuild sphinx_rtd_theme sphinxcontrib-bibtex
+          pip install sphinx sphinxcontrib-bibtex sphinx-versioning sphinxcontrib-packages nbsphinx sphinx_rtd_theme myst_parser 'numpy>=1.20' scipy nbconvert ipython jupyter jupytext pandas matplotlib pandoc pyqt5 sphinx-autobuild sphinx_rtd_theme sphinxcontrib-bibtex
       # build sphinx documentation
       # the documentation will be placed in versions/v.x.x.x.x
       # versions/index.html is a redirection to the latest fem version directory
@@ -62,7 +61,13 @@ jobs:
         if: github.event.inputs.version == 'latest'
         run: |
           cd ${{ github.event.repository.name }}
-          BRANCH=`git branch -r | grep "$TUTORIAL/" | sort -rn | head -1 | cut -d "/" -f 3`
+          # BRANCH=`git branch -r | grep "$TUTORIAL/" | sort -rn | head -1 | cut -d "/" -f 3`
+          BRANCH=$(
+            git branch -r |
+            sed -n 's|^[[:space:]]*origin/tutorial/\(v[^[:space:]]*\)$|\1|p' |
+            sort -V |
+            tail -n 1
+          )
           echo "BRANCH=$BRANCH" >> $GITHUB_ENV
           echo "Using branch $BRANCH"
           cd ../
@@ -71,8 +76,6 @@ jobs:
         run: echo "BRANCH=${{ github.event.inputs.version }}" >> $GITHUB_ENV
 
       - name: Sphinx build
-        env:
-          DOC_VERSION: ${{ github.event.inputs.version }}
         run: |
           echo "Building documentation for $BRANCH"
 
