@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alternative Solvers (e.g. Scipy, Petsc) &mdash; Tutorial for version ${DUNE_FEMPY_VERSION}</title>
+  <title>Alternative Solvers (e.g. Scipy, Petsc) &mdash; Tutorial for version unstable</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/nbsphinx-code-cells.css?v=2aa19091" />
@@ -323,6 +323,7 @@
 <li class="toctree-l2"><a class="reference internal" href="cppfunctions_nb.html">C++ Based Grid Functions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lineplot_nb.html">Sampling the Solution over a Line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mcf-algorithm_nb.html">Mean Curvature Flow (revisited)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="laplace-dwr-algorithm_nb.html">Dual Weighted Residual Estimate (revisited)</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="scheme_api.html">API for schemes and operators</a><ul>
@@ -966,10 +967,10 @@ the <code class="docutils literal notranslate"><span class="pre">linear</span></
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 iter 0 : 4.431052148382562
-iter 1 : 0.04276612643235331
-iter 2 : 0.0028837813392648516
-iter 3 : 2.2434900428825908e-05
-iter 4 : 1.41308389116357e-09
+iter 1 : 0.04276612643235494
+iter 2 : 0.002883781339264266
+iter 3 : 2.2434900427670995e-05
+iter 4 : 1.4130851244438762e-09
 Scipy-1 L^2, H^1 error: 1.17626e-06, 1.83002e-04
          solver info= {&#39;iterations&#39;: 4, &#39;linear_iterations&#39;: 856}
 </pre></div></div>
@@ -1059,10 +1060,10 @@ Scipy-1 L^2, H^1 error: 1.17626e-06, 1.83002e-04
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-Newton residual: 0.0018287557646038026
-Newton residual: 8.312816310154387e-06
-Newton residual: 5.038482086439676e-10
-Newton residual: 1.7009759157698087e-17
+Newton residual: 0.0018287557646036968
+Newton residual: 8.313374500986622e-06
+Newton residual: 5.033660790123935e-10
+Newton residual: 1.8226133191208854e-17
 Scipy-2 L^2, H^1 error: 1.17626e-06, 1.83002e-04
          solver info= {&#39;iterations&#39;: 4, &#39;linear_iterations&#39;: 16}
 </pre></div></div>
@@ -1554,7 +1555,7 @@ or as
 
   <div role="contentinfo">
     <p>&#169; Copyright 2018-2026, Andreas Dedner and Robert Klöfkorn.
-      <span class="lastupdated">Last updated on Dec 04, 2026.
+      <span class="lastupdated">Last updated on Dec 05, 2026.
       </span></p>
   </div>
 

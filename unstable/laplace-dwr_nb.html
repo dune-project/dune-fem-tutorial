@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dual Weighted Residual Estimate &mdash; Tutorial for version ${DUNE_FEMPY_VERSION}</title>
+  <title>Dual Weighted Residual Estimate &mdash; Tutorial for version unstable</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/nbsphinx-code-cells.css?v=2aa19091" />
@@ -323,6 +323,7 @@
 <li class="toctree-l2"><a class="reference internal" href="cppfunctions_nb.html">C++ Based Grid Functions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lineplot_nb.html">Sampling the Solution over a Line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mcf-algorithm_nb.html">Mean Curvature Flow (revisited)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="laplace-dwr-algorithm_nb.html">Dual Weighted Residual Estimate (revisited)</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="scheme_api.html">API for schemes and operators</a><ul>
@@ -726,7 +727,7 @@ u(r,\varphi) = r^{\frac{\pi}{\Phi}} \sin\big(\frac{\pi}{\Phi} \varphi \big)
 </div>
 </div>
 <p>Now we can setup the functional which will be <span class="math notranslate nohighlight">\(J(v)=v(P)\)</span> where <span class="math notranslate nohighlight">\(P=(0.4,0.4)\)</span> is some point in the computational domain at which we want to minimize the error. To compute the dwr estimator we need the solution to the dual problem with right hand side <span class="math notranslate nohighlight">\(J(\varphi_i)\)</span> for all basis functions <span class="math notranslate nohighlight">\(\varphi_i\)</span>. This is not directly expressible in UFL and we therefore need to implement this either using some lower level functions on the space or using a small C++ function which we
-then export to Python. Here we implement a version based entirely on the available binding, In a <a class="reference external" href="laplace-dwr-algorithm_nb.ipynb">second notebook</a> we revisit this problem but implement a version using some C++ code to speed up the evaluation of the functional.</p>
+then export to Python. Here we implement a version based entirely on the available binding, In a <a class="reference internal" href="laplace-dwr-algorithm_nb.html"><span class="doc">second notebook</span></a> we revisit this problem but implement a version using some C++ code to speed up the evaluation of the functional.</p>
 <div class="nbinput nblast docutils container">
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[ ]:
 </pre></div>
@@ -867,11 +868,11 @@ then export to Python. Here we implement a version based entirely on the availab
 10   683  7.516479e-05  7.362659e-05
 11   850  5.330570e-05  5.429483e-05
 12  1004  3.553725e-05  3.468638e-05
-13  1244  2.496926e-05  2.534823e-05
+13  1244  2.496925e-05  2.534828e-05
 14  1512  1.618306e-05  1.537468e-05
 15  1808  1.172941e-05  1.153418e-05
 16  2153  7.847327e-06  7.614604e-06
-17  2640  5.483627e-06  5.403188e-06
+17  2640  5.483627e-06  5.403189e-06
 18  3136  3.734063e-06  3.576366e-06
 19  3839  2.618648e-06  2.565437e-06
 20  4593  1.750861e-06  1.648034e-06
@@ -1087,7 +1088,7 @@ or as
 
   <div role="contentinfo">
     <p>&#169; Copyright 2018-2026, Andreas Dedner and Robert Klöfkorn.
-      <span class="lastupdated">Last updated on Dec 04, 2026.
+      <span class="lastupdated">Last updated on Dec 05, 2026.
       </span></p>
   </div>
 

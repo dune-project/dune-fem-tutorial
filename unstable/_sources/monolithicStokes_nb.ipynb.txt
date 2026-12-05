@@ -845,7 +845,7 @@
      "name": "stdout",
      "output_type": "stream",
      "text": [
-      "\n\n----------------------\nTest convergence with CG: \n\nVelocity polynomial order: 3\nPressure polynomial order: 2\n\t linear iteratrion: 13\n\t average pressure: 0.09403072439565764\nStep: 0 , size: 49\n\t | p_h - p | = 2.58255e-05 , eoc = -\n\t | u_h - u | = 8.23162e-05 , eoc = -\n\t | grad(p_h - p) | = 1.04979e-03 , eoc = -\n\t | grad(u_h - u) | = 5.53186e-03 , eoc = -\n\n\n\t linear iteratrion: 27\n\t average pressure: 0.02513838428515213\nStep: 1 , size: 196\n\t | p_h - p | = 5.91246e-07 , eoc = 5.45\n\t | u_h - u | = 5.17131e-06 , eoc = 3.99\n\t | grad(p_h - p) | = 4.70596e-05 , eoc = 4.48\n\t | grad(u_h - u) | = 6.89060e-04 , eoc = 3.01\n\n\n"
+      "\n\n----------------------\nTest convergence with CG: \n\nVelocity polynomial order: 3\nPressure polynomial order: 2\n\t linear iteratrion: 13\n\t average pressure: 0.09403072439565517\nStep: 0 , size: 49\n\t | p_h - p | = 2.58255e-05 , eoc = -\n\t | u_h - u | = 8.23162e-05 , eoc = -\n\t | grad(p_h - p) | = 1.04979e-03 , eoc = -\n\t | grad(u_h - u) | = 5.53186e-03 , eoc = -\n\n\n\t linear iteratrion: 27\n\t average pressure: 0.02513838428515213\nStep: 1 , size: 196\n\t | p_h - p | = 5.91246e-07 , eoc = 5.45\n\t | u_h - u | = 5.17131e-06 , eoc = 3.99\n\t | grad(p_h - p) | = 4.70596e-05 , eoc = 4.48\n\t | grad(u_h - u) | = 6.89060e-04 , eoc = 3.01\n\n\n"
      ]
     }
    ],

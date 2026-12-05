@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>(Quasi) Stokes equations (Scipy based Uzawa scheme) &mdash; Tutorial for version ${DUNE_FEMPY_VERSION}</title>
+  <title>(Quasi) Stokes equations (Scipy based Uzawa scheme) &mdash; Tutorial for version unstable</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/nbsphinx-code-cells.css?v=2aa19091" />
@@ -323,6 +323,7 @@
 <li class="toctree-l2"><a class="reference internal" href="cppfunctions_nb.html">C++ Based Grid Functions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lineplot_nb.html">Sampling the Solution over a Line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mcf-algorithm_nb.html">Mean Curvature Flow (revisited)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="laplace-dwr-algorithm_nb.html">Dual Weighted Residual Estimate (revisited)</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="scheme_api.html">API for schemes and operators</a><ul>
@@ -745,19 +746,19 @@ or as
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-0 0.05083519140846916
-1 0.0045204644581579335
-2 0.0001443814586563051
-3 6.536111368146257e-06
-4 3.4453238212677705e-07
-5 2.8767428662119348e-08
-6 1.6235031965135235e-09
-7 2.8276576180767587e-12
-8 1.2521910307320045e-13
-9 9.279809691993097e-15
-10 2.8894996934838758e-15
-11 8.49792801874865e-17
-12 2.0068996283430285e-19
+0 0.05083519140846912
+1 0.004520464458157899
+2 0.00014438145865630463
+3 6.536111368146191e-06
+4 3.445323821267533e-07
+5 2.876742866210099e-08
+6 1.6235031965134017e-09
+7 2.8276576181426856e-12
+8 1.2521910307198442e-13
+9 9.279809684755639e-15
+10 2.889499666797305e-15
+11 8.497927603921641e-17
+12 2.006899417303072e-19
 </pre></div></div>
 </div>
 <p>Now we can easily plot the velocity magnitude and pressure</p>
@@ -918,7 +919,7 @@ or as
 
   <div role="contentinfo">
     <p>&#169; Copyright 2018-2026, Andreas Dedner and Robert Klöfkorn.
-      <span class="lastupdated">Last updated on Dec 04, 2026.
+      <span class="lastupdated">Last updated on Dec 05, 2026.
       </span></p>
   </div>
 

@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Linear Advection &mdash; Tutorial for version ${DUNE_FEMPY_VERSION}</title>
+  <title>Linear Advection &mdash; Tutorial for version unstable</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/nbsphinx-code-cells.css?v=2aa19091" />
@@ -323,6 +323,7 @@
 <li class="toctree-l2"><a class="reference internal" href="cppfunctions_nb.html">C++ Based Grid Functions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lineplot_nb.html">Sampling the Solution over a Line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mcf-algorithm_nb.html">Mean Curvature Flow (revisited)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="laplace-dwr-algorithm_nb.html">Dual Weighted Residual Estimate (revisited)</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="scheme_api.html">API for schemes and operators</a><ul>
@@ -808,8 +809,8 @@ or as
 Velocity magnitude is 1.0
 Duration is 0.4
 Predicted distance is 0.4
-Modeled distance is 0.4
-Min/Max -7.987366130609645e-11 / 0.9465737070109553
+Modeled distance is 0.380525951808809
+Min/Max -7.941629104069525e-11 / 0.978290142884583
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -916,8 +917,8 @@ Min/Max 3.500325319846224e-18 / 0.9950124791926823
 Velocity magnitude is 1.7320508075688772
 Duration is 0.4
 Predicted distance is 0.6928203230275509
-Modeled distance is 0.2
-Min/Max 1.1255544229004122e-32 / 0.9733997576692212
+Modeled distance is 0.18
+Min/Max 1.0606695261743376e-32 / 0.9301796791971689
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -972,8 +973,8 @@ Min/Max 1.1255544229004122e-32 / 0.9733997576692212
 Velocity magnitude is 1.0
 Duration is 0.4
 Predicted distance is 0.4
-Modeled distance is 0.44045431091090487
-Min/Max -9.766379938595775e-11 / 0.9725237916776015
+Modeled distance is 0.44000000000000006
+Min/Max -1.0002936379608969e-10 / 0.9779265462643318
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -1155,8 +1156,8 @@ Min/Max -9.766379938595775e-11 / 0.9725237916776015
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 Velocity magnitude is 8.885765876316732
-Modeled distance is 0.010000000000000009
-Min/Max -6.990784416909153e-11 / 0.5229503051920399
+Modeled distance is 0.022360679774997918
+Min/Max -7.097116756724391e-11 / 0.5264267979666453
 </pre></div></div>
 </div>
 <div class="nboutput nblast docutils container">
@@ -1361,7 +1362,7 @@ or as
 
   <div role="contentinfo">
     <p>&#169; Copyright 2018-2026, Andreas Dedner and Robert Klöfkorn.
-      <span class="lastupdated">Last updated on Dec 04, 2026.
+      <span class="lastupdated">Last updated on Dec 05, 2026.
       </span></p>
   </div>
 

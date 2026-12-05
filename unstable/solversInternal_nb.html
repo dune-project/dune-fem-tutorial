@@ -6,7 +6,7 @@
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tweaking the (non-) linear solvers &mdash; Tutorial for version ${DUNE_FEMPY_VERSION}</title>
+  <title>Tweaking the (non-) linear solvers &mdash; Tutorial for version unstable</title>
       <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
       <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=9edc463e" />
       <link rel="stylesheet" type="text/css" href="_static/nbsphinx-code-cells.css?v=2aa19091" />
@@ -323,6 +323,7 @@
 <li class="toctree-l2"><a class="reference internal" href="cppfunctions_nb.html">C++ Based Grid Functions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="lineplot_nb.html">Sampling the Solution over a Line</a></li>
 <li class="toctree-l2"><a class="reference internal" href="mcf-algorithm_nb.html">Mean Curvature Flow (revisited)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="laplace-dwr-algorithm_nb.html">Dual Weighted Residual Estimate (revisited)</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="scheme_api.html">API for schemes and operators</a><ul>
@@ -926,11 +927,11 @@ Newton 1 L^2, H^1 error: 1.17597e-06, 1.83002e-04
 0 141085.74926120762
 1 17905.920241774333
 2 7537.485122978748
-3 2816.7394179534726
-4 729.4500739362206
-5 67.95220111351033
-6 0.5837200125725908
-7 4.081888395190187e-05
+3 2816.7394179534795
+4 729.4500739362117
+5 67.95220111351944
+6 0.5837200125696954
+7 4.081888397389706e-05
 8 0.0
 Newton 2 (gmres) L^2, H^1 error: 1.17597e-06, 1.83002e-04
          solver info: linear/nonlinear iterations: 2201/8
@@ -1209,8 +1210,8 @@ that is used in the output.</p>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
 Fem::CG preconditioning=jacobi
-Fem::CG it: 0 : residual 3.14786e-13
-Fem::CG it: 1 : residual 1.08052e-13
+Fem::CG it: 0 : residual 3.14787e-13
+Fem::CG it: 1 : residual 1.08053e-13
 </pre></div></div>
 </div>
 <p>We use the <code class="docutils literal notranslate"><span class="pre">pprint</span></code> (pretty print) module if available to get nicer output.</p>
@@ -1233,7 +1234,7 @@ Fem::CG it: 1 : residual 1.08052e-13
 </div>
 <div class="output_area docutils container">
 <div class="highlight"><pre>
-{&#39;default&#39;: {(&#39;fem.dofmanager.memoryfactor&#39;, &#39;1.1&#39;), (&#39;fem.dofmanager.clearresizedarrays&#39;, &#39;true&#39;), (&#39;fem.threads.communicationthread&#39;, &#39;false&#39;)},
+{&#39;default&#39;: {(&#39;fem.threads.communicationthread&#39;, &#39;false&#39;), (&#39;fem.dofmanager.memoryfactor&#39;, &#39;1.1&#39;), (&#39;fem.dofmanager.clearresizedarrays&#39;, &#39;true&#39;)},
  &#39;log-jacobi&#39;: {(&#39;fem.solver.linear.maxiterations&#39;, &#39;2147483647&#39;),
                 (&#39;fem.solver.linear.preconditioning.iterations&#39;, &#39;1&#39;),
                 (&#39;fem.solver.linear.preconditioning.relaxation&#39;, &#39;1.1&#39;),
@@ -1813,7 +1814,7 @@ or as
 
   <div role="contentinfo">
     <p>&#169; Copyright 2018-2026, Andreas Dedner and Robert Klöfkorn.
-      <span class="lastupdated">Last updated on Dec 04, 2026.
+      <span class="lastupdated">Last updated on Dec 05, 2026.
       </span></p>
   </div>
 
